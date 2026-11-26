@@ -1,0 +1,17 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos descargados (se regeneran con los scripts)
+data/raw/
+data/interim/
+
+# Notas locales
+test.txt
