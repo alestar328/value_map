@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "_nota": "Pesos del plan (PLAN_INDICE.md). Si falta un bloque en una zona, la nota total reparte su peso entre los demás y baja la confianza. Ocupaciones es capa experimental: se calcula pero pesa 0.",
+  "pesos": {
+    "seguridad": 0.30,
+    "ruido": 0.20,
+    "trafico": 0.15,
+    "servicios": 0.15,
+    "entorno": 0.10,
+    "dinamica": 0.10,
+    "ocupaciones": 0.0
+  },
+  "seguridad": {
+    "_nota": "Parte oficial: incidentes de la Guardia Urbana por 1.000 hab. (barrio). Las noticias entran como mucho con este peso dentro del bloque y solo con estos meses de recogida.",
+    "noticias_peso": 0.20,
+    "noticias_min_meses": 6
+  },
+  "ventana_años": 3,
+  "trafico_minimo_sucesos": 5,
+  "referencia_min_dentro": 0.5,
+  "confianza": {
+    "_nota": "Fracción del peso total con dato: >= alta -> alta; >= media -> media; si no, baja. Un hexágono con menos de 'baja_si_dentro' dentro de la ciudad es siempre baja; con menos de 'referencia_min_dentro', baja un nivel.",
+    "alta": 0.75,
+    "media": 0.40,
+    "baja_si_dentro": 0.10,
+    "ruido_cobertura_min_pct": 50
+  }
+}

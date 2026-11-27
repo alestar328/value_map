@@ -12,6 +12,7 @@ __pycache__/
 # Datos descargados (se regeneran con los scripts)
 data/raw/
 data/interim/
+data/logs/
 
 # Notas locales
 test.txt
