@@ -1,0 +1,14 @@
+{
+  "_nota": "Marca de cada cliente para la ficha PDF y la API. Las claves NO van aquí: van en la variable de entorno VALUE_MAP_CLAVES ({\"clave\": \"id\"}). logo: fichero PNG o JPG en datos/agencias/. pesos (opcional): los del cliente; si no, los estándar.",
+  "demo": {
+    "nombre": "Inmobiliaria Demo",
+    "color": "#1757ac",
+    "web": "www.ejemplo.com",
+    "telefono": "93 000 00 00"
+  },
+  "demo_familias": {
+    "nombre": "Demo (pesos para familias)",
+    "color": "#0f6b4f",
+    "pesos": {"seguridad": 0.25, "ruido": 0.25, "trafico": 0.15, "servicios": 0.25, "entorno": 0.10, "dinamica": 0.0}
+  }
+}

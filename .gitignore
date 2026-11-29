@@ -16,3 +16,6 @@ data/logs/
 
 # Notas locales
 test.txt
+web/node_modules/
+web/dist/
+web/.env.local

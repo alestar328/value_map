@@ -433,7 +433,7 @@ python scripts/t8_indice.py --periodo 2026-11 --pesos config/pesos_v1.json
   solapan un poco (hasta ~1.100 m²): la fracción dentro de la ciudad se recorta
   a 1.
 
-**Ejecución mensual:** `scripts/t8_mensual.sh` (log en
+**Ejecución mensual:** `scripts/t8_mensual.sh` (T11 → T8 → T9; log en
 `data/logs/t8_indice.log`). Tarea de Windows "value_map T8 indice": día 1 de cada
 mes a las 10:00 (después de la de noticias de las 9:00); si el ordenador
 estaba apagado, se ejecuta al encenderlo. Calcula el mes en curso con lo
@@ -444,3 +444,191 @@ Tests: `tests/test_t8_indice.py` (pesos, percentiles y empates, mínimo
 estadístico, reparto por superficie, pesos que faltan, confianza, bordes,
 Sabadell por separado, noticias limitadas, nota por barrio y datos reales con
 rollback).
+
+## T9 · Capa en el mapa
+
+```bash
+python scripts/t9_exportar.py                      # (WSL) exporta el último mes con notas a web/public/data
+cd web && npm install && npm run dev               # (Windows) http://localhost:5173
+npm run build                                      # web/dist: carpeta estática lista para subir
+```
+
+- **Datos:** el mapa no consulta Supabase (decisión del usuario). `t9_exportar.py`
+  escribe en `web/public/data/<AAAA-MM>/` los ficheros `barrios.geojson`,
+  `hexagonos.geojson` y `meta.json` (pesos, bloques disponibles por ciudad,
+  contexto municipal de Interior y atribuciones), y en `periodos.json` la lista
+  de meses. La BD sigue cerrada y no hay claves en el navegador. El job mensual
+  (`t8_mensual.sh`) exporta después de calcular. Para publicar el mes nuevo hay
+  que volver a hacer `npm run build` y subir `web/dist`.
+- **App:** React + MapLibre (Vite) en `web/`. Mapa base gris del ICGC.
+  - De lejos, barrios; desde zoom 13,5, hexágonos con el contorno del barrio
+    encima.
+  - Selector de ciudad y de bloque. Los bloques sin datos en esa ciudad salen
+    desactivados. Ocupaciones está marcada como experimental (⚗).
+  - Al pasar el ratón: nombre, nota y confianza. Al pulsar: ficha con la nota
+    total, la explicación de la confianza, una tabla por bloque (peso, nota con
+    barra y confianza; al pasar por la fila, qué mide) y el contexto municipal
+    de Interior.
+  - Aviso de confianza: contorno discontinuo en las zonas con confianza baja,
+    etiqueta ⚠ en la ficha y franja fija en Sabadell ("Nota provisional").
+- **Escala de color:** divergente rojo, gris y azul en 7 tramos (0-15, 15-30,
+  30-42, 42-58, 58-70, 70-85 y 85-100). El gris son las notas intermedias (la nota total y las de barrio son medias, no percentiles). Cada brazo está
+  validado como rampa ordinal con el validador de la skill dataviz (monotonía,
+  saltos visibles, contraste ≥ 2:1). El color nunca va solo: la nota sale
+  siempre en número.
+- **MapLibre 6 y Vite:** el worker se sirve aparte (`?url` + `setWorkerUrl`);
+  si no, el mapa sale en blanco.
+- **Atribuciones:** todas las fuentes de `sources`, salvo los RSS (las noticias
+  aún no entran en la nota), más el ICGC. Están en el botón ⓘ del mapa.
+- **Tests:** `tests/test_t9_exportar.py` (aplanado, contexto municipal solo con
+  años completos, meses disponibles y exportación real). La web se ha
+  comprobado en el navegador (barrios, hexágonos, ficha, Sabadell, sin errores
+  en la consola).
+
+## T10 · API y ficha PDF
+
+```bash
+cd web
+npm run dev        # mapa + API en http://localhost:5173 (lee VALUE_MAP_CLAVES de web/.env.local)
+npm test           # tests de la API y del PDF (node --test)
+```
+
+| Endpoint | Clave | Qué devuelve |
+|---|---|---|
+| `GET /api/score?lat=&lon=` o `?direccion=` | sí | JSON: nota total y confianza, cada bloque (peso, nota, confianza), barrio, contexto municipal, avisos y atribuciones |
+| `GET /api/ficha?lat=&lon=` o `?direccion=` | sí | PDF A4 con la marca de la agencia |
+| `GET /api/buscar?q=` | no | Direcciones de Barcelona y Sabadell (solo coordenadas, sin notas) |
+| `GET /api/catastro?lat=&lon=`, `?finca=` o `?inmueble=` | no | Edificios cercanos, viviendas de un edificio y datos de una vivienda (Catastro) |
+
+- **Modo demo (2026-11-29): la clave es opcional.** Sin clave, o con una que no existe, se
+  usa la marca "Value Map". Con `VALUE_MAP_PEDIR_CLAVE=1` se vuelve a exigir: en la tabla,
+  "sí" se refiere a ese caso. Decidirlo con el usuario antes de publicar.
+- **Clave:** en el encabezado `x-api-key` (o `Authorization: Bearer`), nunca en la URL.
+  Las claves están en la variable de entorno `VALUE_MAP_CLAVES` (`{"clave": "id_agencia"}`):
+  en local, en `web/.env.local` (fuera del repo; dos claves de prueba ya creadas);
+  en Vercel, en *Settings → Environment Variables*. Plantilla: `web/.env.example`.
+- **Marca de cada agencia:** `web/datos/agencias.json` (nombre, color, web,
+  teléfono, logo PNG/JPG en `web/datos/agencias/` y, si quiere, sus propios
+  **pesos**, como prevé el plan; la nota total se recalcula a partir de las
+  notas por bloque). Hay dos agencias de demo: `demo` y `demo_familias`.
+- **Datos:** `t9_exportar.py` escribe también `web/datos/<mes>/zonas.json` (330 KB),
+  que solo leen las funciones del servidor (`vercel.json` → `includeFiles`). No
+  está en `public/`, así que no se puede descargar.
+- **Dirección → coordenadas:** geocodificador del ICGC (gratuito, CC BY 4.0).
+  Solo se aceptan resultados de Barcelona y Sabadell; primero los que tienen
+  número de portal.
+- **La ficha describe la zona, no el piso:** hexágono de unos 175 m alrededor
+  de la dirección, con un minimapa de las zonas de alrededor, la tabla por
+  bloque, la nota del barrio, el contexto municipal, el aviso ("no es una
+  tasación…") y las fuentes. Fuentes estándar de PDF (WinAnsi): `limpiar()`
+  quita los caracteres que no pueden escribir.
+- **En el mapa:** buscador de direcciones arriba. Lleva a la zona, pone un
+  marcador y abre su ficha. Debajo de la ficha está "Descargar ficha PDF", sin
+  clave en modo demo.
+- **Comparador (`#comparar`):** dos pisos con ciudad y barrio reales. Los precios salen de
+  `scripts/t16_comparador.py` → `web/public/data/comparador.json`. Para actualizarlos:
+  T12 y después T16 (todavía no están en el job mensual). Método: `docs/INDICE_PROPIO.md`.
+  Con la dirección (opcional), la persona elige el edificio y la vivienda del Catastro, y se
+  rellenan los m², la planta y la antigüedad. Si los dos pisos tienen dirección, el índice usa
+  las notas de sus hexágonos; si no, las de los barrios. El precio sigue siendo el del barrio
+  (en Sabadell, el de la ciudad). Código: `web/api/_lib/catastro.js`, `web/src/catastro.js`
+  y `DireccionPiso.jsx`. Detalles y límites: `docs/IMPORTAR_ANUNCIOS.md`.
+- **Informe de precios (`#informe`):** PDF de una página con los precios registrados del
+  barrio, su evolución y la media de la ciudad. Se crea en el navegador con
+  `comparador.json` (T16), sin API. Código: `web/src/informe.js` (datos, avisos y marca),
+  `informe_pdf.js` e `Informe.jsx`. La marca es un ejemplo fijo, "Tu inmobiliaria"
+  (`MARCA`). No usa la tesis ni las notas de zona. Sin precio actual del barrio (Sabadell
+  y 8 barrios de Barcelona), muestra solo la media de la ciudad y lo avisa.
+- **En local**, un plugin de Vite (`vite.config.js`) sirve `web/api/*.js` igual
+  que Vercel. Cada módulo exporta `GET(request) → Response`.
+- **Pendiente:** probarlo desplegado en Vercel (el formato de funciones
+  `GET(request)` y `includeFiles` aún no se han probado allí), limitar
+  peticiones por clave y registrar el uso por agencia (métrica del plan: fichas
+  por agencia y semana).
+
+## T11 · Mercado de la vivienda (fase 1 de la revalorización)
+
+```bash
+python scripts/t11_mercado.py            # descarga si falta, carga y deshace
+python scripts/t11_mercado.py --apply    # carga y confirma
+```
+
+- **Por qué:** es la base del futuro modelo de revalorización (fase 3) y rellena
+  el bloque de **dinámica** del índice (10 %), que estaba vacío.
+- **Fuentes oficiales; ningún portal inmobiliario:**
+  - **Incasòl, fianzas de alquiler** (Generalitat, *Llicència oberta d'ús
+    d'informació – Catalunya*): contratos firmados, no precios de oferta.
+    Barcelona por barrio (€/mes 2013-2025, €/m² 2014-2025, número de
+    contratos) y por municipio (Barcelona y Sabadell, 2005-2025). No se
+    publican los ámbitos con menos de 6 contratos.
+  - **Notarios** (Open Data BCN, CC BY 4.0): compraventas de vivienda por barrio
+    y año (2012-2025; el año en curso no se carga hasta que esté completo).
+    Los meses con el dato protegido ("..") se cuentan aparte. Todavía no entran
+    en la nota: son para el modelo de la fase 3.
+- **Precio de venta:** no se carga aquí; lo carga T12 (Registradores, por barrio en
+  Barcelona). En T11, Sabadell solo tiene datos de la ciudad entera.
+- **Dinámica en T8** (`"dinamica"` en `config/pesos_v1.json`): crecimiento del
+  alquiler por m² entre la media de 2017-19 y la de 2023-25 (medias de 3 años,
+  sin el bache de la COVID). Más crecimiento = nota más alta, como pide el plan
+  ("si la zona sube"). Un barrio sin 30 contratos en alguno de esos años se
+  queda sin dato. Confianza media (dato por barrio). Resultado: 67 de 73
+  barrios con dato. Suben más el Poblenou y alrededores; menos, Vallvidrera,
+  el Bon Pastor y Canyelles.
+- **Límite:** el crecimiento refleja también qué pisos se alquilan. La Bordeta
+  sale con +57 % porque en 2022-23 entró mucha vivienda nueva más cara (13 →
+  21 €/m²). Como la nota usa percentiles, solo la pone primera, sin deformar el
+  resto.
+- **En la ficha y el PDF:** el contexto municipal añade el alquiler medio de la
+  ciudad y su variación anual.
+- Los ficheros del Incasòl se vuelven a bajar si tienen más de 25 días.
+- Tests: `tests/test_t11_mercado.py` (hojas del Incasòl de barrios y de
+  municipios, notarios con meses protegidos y años incompletos, crecimiento con
+  mínimo de contratos, dinámica en el cálculo y carga real con rollback).
+
+### Leyenda "¿Qué mide?" (en el mapa)
+
+Cada botón de bloque explica sus indicadores:
+- **Al pasar el ratón:** resumen de una línea.
+- **Al pulsarlo:** la tarjeta "¿Qué mide?" del lateral, con los indicadores (fuente, nivel hexágono o barrio, años), cómo se calcula la nota y lo que hay que tener en cuenta.
+
+Detalles:
+- Los bloques sin datos en una ciudad (p. ej., dinámica en Sabadell) también se pueden pulsar: se abre la tarjeta con el motivo y el mapa no cambia.
+- Textos en `web/src/indicadores.js`: deben coincidir con T8. Los años salen de `meta.ventanas`, que `t9_exportar.py` calcula cada mes con las mismas reglas que T8.
+- La tarjeta se pliega sola al abrir la ficha de una zona.
+
+## T12 · Precio de venta (Registradores) y T13 · Prueba con datos pasados
+
+```bash
+python scripts/t12_compravenda.py --apply   # sin --apply, carga y deshace
+python scripts/t13_prueba.py                # no escribe en la BD; guarda docs/resultados_prueba.json
+```
+
+- **T12:** vivienda usada, €/m² construido, precio, superficie y número de ventas.
+  Barcelona por barrio y Sabadell como ciudad, 2013-2025, más julio 2025-junio 2026.
+  Fuente: Generalitat a partir de los Registradores (citar la fuente y la fecha de
+  actualización). Corrige lo dicho en T11: **sí hay precio de venta por barrio**. Al
+  publicarse los ficheros de 2027 hay que añadirlos en `ficheros()`. Aún no está en
+  la tarea mensual.
+- **T13:** aplica `docs/PROTOCOLO_PRUEBA.md`, fijado antes de ver resultados. El
+  modelo por barrio **no se da por bueno** (`docs/RESULTADOS_PRUEBA.md`): no mostrar
+  qué barrio subirá más ni publicar un porcentaje de acierto del modelo.
+- Tests: `tests/test_t12_compravenda.py` y `tests/test_t13_prueba.py` (incluye que
+  ningún método ve datos posteriores al año de partida).
+
+## T14 · Datos y T15 · Prueba del modelo v2
+
+```bash
+python scripts/t14_datos_v2.py     # descarga a data/raw/v2/ y crea data/interim/panel_v2.json; no usa la BD
+python scripts/t15_prueba_v2.py    # sin abrir la reserva; guarda docs/resultados_v2.json
+```
+
+- Reglas: `docs/PROTOCOLO_V2.md`. Estudios y datos revisados: `docs/ESTUDIOS.md`.
+  Fuentes con licencia y SHA-256: `docs/fuentes_v2.json`.
+- **V2 no se da por bueno en ningún plazo** (`docs/RESULTADOS_V2.md`). No entra en el
+  mapa, la API, el PDF ni el índice, y no se carga en Supabase.
+- **La reserva (103 municipios) sigue cerrada. No mires sus precios en el panel:** son
+  la única comprobación con municipios no vistos. `--reserva` solo la abre si V2 pasa
+  desarrollo, y una vez. Un modelo nuevo necesita antes un protocolo v3.
+- **No repitas T14 sin motivo:** si una fuente revisa sus datos, cambia el panel (su
+  SHA-256 está en `docs/resultados_v2.json`).
+- Tests: `tests/test_t14_datos_v2.py` y `tests/test_t15_prueba_v2.py`.

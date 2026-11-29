@@ -20,6 +20,9 @@ Señales por bloque (solo datos publicados hasta el final del mes calculado):
   hab., media de los últimos años; las noticias entran como mucho con
   `noticias_peso` y solo con `noticias_min_meses` de recogida;
 - entorno (barrio): incidentes de civismo de la Guardia Urbana por 1.000 hab.;
+- dinámica (barrio, T11): crecimiento del alquiler por m² del Incasòl entre dos
+  medias de varios años (ver "dinamica" en el JSON); más crecimiento = mejor.
+  Solo Barcelona (Sabadell no tiene alquiler por barrio);
 - ocupaciones (barrio, experimental, peso 0): ocupaciones ilícitas por 1.000 hab.
 Los datos por barrio pasan a cada hexágono como media ponderada por la
 superficie que el hexágono tiene en cada barrio.
@@ -174,6 +177,7 @@ class Datos:
     ocupaciones: dict[int, float]
     noticias: dict[int, float]                      # barrio → sucesos en la ventana
     noticias_meses: int
+    dinamica: dict[int, float] = field(default_factory=dict)  # barrio → crecimiento (%)
 
 
 def calcular(d: Datos, cfg: dict, vecinos) -> dict[str, dict[str, tuple[float, str]]]:
@@ -220,6 +224,8 @@ def calcular(d: Datos, cfg: dict, vecinos) -> dict[str, dict[str, tuple[float, s
             notas[k]["seguridad"] = ((1 - nw) * v + nw * pnot[k] if k in pnot else v, "media")
         for k, v in p(a_hexagono(d.entorno, reparto)).items():
             notas[k]["entorno"] = (v, "media")
+        for k, v in p(a_hexagono(d.dinamica, reparto), menor_es_mejor=False).items():
+            notas[k]["dinamica"] = (v, "media")
         for k, v in p(a_hexagono(d.ocupaciones, reparto)).items():
             notas[k]["ocupaciones"] = (v, "baja")
 
@@ -309,6 +315,8 @@ def leer(con, ini: date, fin: date, cfg: dict) -> tuple[Datos, dict]:
         "and period_start = any(cast(:ps as date[])) group by 1",
         ps=[m.isoformat() for m in meses_not])} if meses_not else {}
 
+    dinamica, din_info = crecimiento_barrio(con, fin, cfg["dinamica"])
+
     return Datos(
         hexes=hexes,
         lden=ultimo_hex("lden_db"), ln=ultimo_hex("ln_db"), ruido_cob=ultimo_hex("lden_cobertura_pct"),
@@ -318,7 +326,46 @@ def leer(con, ini: date, fin: date, cfg: dict) -> tuple[Datos, dict]:
         entorno=media_barrio("gub_civismo_total_x1000"),
         ocupaciones=media_barrio("gub_ocupaciones_x1000"),
         noticias=noticias, noticias_meses=len(meses_not),
-    ), {"accidentes": acc_años, "noticias_meses": len(meses_not)}
+        dinamica=dinamica,
+    ), {"accidentes": acc_años, "noticias_meses": len(meses_not), "dinamica": din_info}
+
+
+def crecimiento(serie: dict[int, float], contratos: dict[int, float], ultimo: int, cfg: dict) -> float | None:
+    """Crecimiento (%) entre la media de los `años_media` años que acaban en
+    `ultimo - separacion_años` y la de los que acaban en `ultimo`. None si falta
+    algún año o alguno tiene menos de `min_contratos` contratos."""
+    n, sep, minc = cfg["años_media"], cfg["separacion_años"], cfg["min_contratos"]
+    recientes = range(ultimo - n + 1, ultimo + 1)
+    base = range(ultimo - sep - n + 1, ultimo - sep + 1)
+    años = [*base, *recientes]
+    if any(a not in serie or contratos.get(a, 0) < minc for a in años):
+        return None
+    m0 = sum(serie[a] for a in base) / n
+    m1 = sum(serie[a] for a in recientes) / n
+    return 100 * (m1 / m0 - 1)
+
+
+def crecimiento_barrio(con, fin: date, cfg: dict) -> tuple[dict[int, float], dict]:
+    """Barrio → crecimiento del alquiler (%) con los años completos publicados hasta `fin`."""
+    serie: dict[int, dict[int, float]] = defaultdict(dict)
+    contratos: dict[int, dict[int, float]] = defaultdict(dict)
+    for n, m, a, v in con.run(
+        "select neighbourhood_id, metric, extract(year from period_start)::int, value from indicators "
+        "where metric in (:m, 'incasol_contractes') and neighbourhood_id is not null "
+        "and period_end <= :fin and period_end - period_start > 360", m=cfg["metrica"], fin=fin):
+        (serie if m == cfg["metrica"] else contratos)[n][a] = float(v)
+    años = {a for s in serie.values() for a in s}
+    if not años:
+        return {}, {}
+    ultimo = max(años)
+    out = {}
+    for n, s in serie.items():
+        c = crecimiento(s, contratos[n], ultimo, cfg)
+        if c is not None:
+            out[n] = c
+    sep, k = cfg["separacion_años"], cfg["años_media"]
+    return out, {"base": f"{ultimo - sep - k + 1}-{ultimo - sep}", "reciente": f"{ultimo - k + 1}-{ultimo}",
+                 "barrios": len(out)}
 
 
 # Escritura -----------------------------------------------------------------------
@@ -373,6 +420,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Periodo {ini:%Y-%m}, pesos {cfg['version']}; accidentes de "
               f"{[a.year for a in info['accidentes']]}; meses de noticias: {info['noticias_meses']} "
               f"(se usan con {cfg['seguridad']['noticias_min_meses']})")
+        if info["dinamica"]:
+            d = info["dinamica"]
+            print(f"Dinámica: alquiler €/m² {d['base']} → {d['reciente']}, {d['barrios']} barrios con dato")
         notas = calcular(datos, cfg, vecinos_h3)
         barrios = por_barrio(notas, datos.hexes)
         nombres = {n: (c, nm) for n, c, nm in con.run("select id, city_code, name from neighbourhoods")}

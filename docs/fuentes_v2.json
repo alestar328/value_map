@@ -1,0 +1,584 @@
+{
+ "data/raw/incasol/anual_bcn_lloguer.xlsx": {
+  "descargado": "2026-11-27",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "90d7d307cce4aa5d7378b28a5a2412e3de96b7796959db1224a867e38b31fe57",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/03_Mercat_de_lloguer/03_Lloguers_Barcelona_per_districtes_i_barris/anual_bcn_lloguer.xlsx"
+ },
+ "data/raw/incasol/municipis_anual_lloguer.xlsx": {
+  "descargado": "2026-11-27",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "bd0f67d8847d49387eb131bad31f85aaa519a56f2abc498a2fd29313f0329bb8",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/03_Mercat_de_lloguer/02_Lloguers_per_ambits_geografics/Lloguer_mitja/municipis_anual_lloguer.xlsx"
+ },
+ "data/raw/registradors/bcn_2013.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "fa737d77adfc171fdcf5e42a232884ac78f455ba8ec38a3ad468247b7162c5fe",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2013/BCN_usat_anual_2013.xls"
+ },
+ "data/raw/registradors/bcn_2014.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "901f0ccc25196d8eb8837be86f2e0dfa8526bc452fd3daf0ca55e82e65430a93",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2014/BCN_usat_anual_2014.xls"
+ },
+ "data/raw/registradors/bcn_2015.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "40b22658d5831f35fd1e91a3baebbd3db98670734fa6fbbb781e3c8fb73b437f",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2015/BCN_usat_anual_2015.xls"
+ },
+ "data/raw/registradors/bcn_2016.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "75cc6a3ff729ca75b3c1c8feaf9f21b109c9b9d634e0001f709b5eb503a7e990",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2016/BCN_usat_anual_2016.xls"
+ },
+ "data/raw/registradors/bcn_2017.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "0fae7205a3b32d0022258f847f5706d8878f7dfc985c2ab6a1ff34d26f3d8713",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2017/BCN_usat_acum1any_2017.xls"
+ },
+ "data/raw/registradors/bcn_2018.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "6cb711abfac2cf5129843d244f0b1fe47e4c52ddc14b7369b7c51ca3e00afe3e",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2018/BCN_usat_acum1any_2018.xlsx"
+ },
+ "data/raw/registradors/bcn_2019.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "7e16f62b6139e9b1495ea373f7d1092da348161071414fe444c8bf4579a2dba9",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2019/BCN_usat_acum1any_2019.xlsx"
+ },
+ "data/raw/registradors/bcn_2020.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "7dfb80744c28cc3229f7d1a0c87b9f25d33d9383ea89d5d643123674ddca57b8",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2020/BCN_usat_acum1any_2020.xls"
+ },
+ "data/raw/registradors/bcn_2021.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "8c952b37fb6fbfd7d96d6d8d03d32fd590c28df904a4c8783bd6b274879245d2",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2021/BCN_usat_acum1any_2021.xlsx"
+ },
+ "data/raw/registradors/bcn_2022.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "d52155d376a1059420b27c44f187771074cdbcb00c48840aabb1b3316b292b51",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2022/BCN_usat_acum1any_2022.xlsx"
+ },
+ "data/raw/registradors/bcn_2023.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "8614b7619d3c8966f532565684512efd5a2e76335f8fce612513714b68b7bfc8",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2023/BCN_usat_acum1any_2023.xlsx"
+ },
+ "data/raw/registradors/bcn_2024.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "c9c6a46cce5de80dffc8f3f6d600c1d4833d1a47bfdd1e76b05c4764ba871826",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2024/BCN_usat_acum1any_2024.xlsx"
+ },
+ "data/raw/registradors/bcn_2025.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "387a5938fe27e887c4ea9cb0dbd00beed648d39c79287113ae4d5e88d6ff6a7e",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2025/Trimestrals_Barcelona_2025.xlsx"
+ },
+ "data/raw/registradors/sbd_2013.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "b3b482b8e0b4ab44b0f9ecc714a3b62ee38cf110f49761cea914ed49ff2d7fbb",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2013/MUN_COM_usat_4t13acum.xls"
+ },
+ "data/raw/registradors/sbd_2014.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "a140a3c363728d90c194515ff92e3a06c17252ccefdbfc70614201368dc50156",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2014/MUN_COM_usat_4t14acum.xls"
+ },
+ "data/raw/registradors/sbd_2015.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "d0df6845c1e587a38ddeacd1d810331c0bdb4fe6f2c90212b7191f09b67144a1",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/2015/MUN_COM_usat_4t15acum.xls"
+ },
+ "data/raw/registradors/sbd_2016.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "b0fa4330594dd946769b2975bebdc1f42d172efcbb8deeda31bb9c7574d09843",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2016/MUN_COM_usat_4t16acum.xls"
+ },
+ "data/raw/registradors/sbd_2017.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "97eabd7b277d9c7d10777a3eea2648f5fc5caf0d5bbe7ddc0d4687dddf872800",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2017/MUN_COM_usat_4t17acumulat.xls"
+ },
+ "data/raw/registradors/sbd_2018.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "cefba3fa2d78d89b1e13dbb60bf6234bb102410cf7341695bfb3fdb97d2da4d7",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2018/MUN_COM_usat_4t18acumulat.xls"
+ },
+ "data/raw/registradors/sbd_2019.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "3fffd7601f81b9d73ab241b1fa9d6158662ecad241ca9509fd5122c4770ce414",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2019/MUN_COM_usat_4t19acumulat.xls"
+ },
+ "data/raw/registradors/sbd_2020.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "79c56d66834cae11df72f22fcfa6a35c46ab06f1732411d443c659c6b067f1c0",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2020/MUN_COM_usat_2020.xls"
+ },
+ "data/raw/registradors/sbd_2021.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "6dda0ce7c1b32f26c50216e182dce4a10d6ad257518f0963e70ab825e65dfa51",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2021/MUN_COM_usat_2021.xls"
+ },
+ "data/raw/registradors/sbd_2022.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "c85675ecf1663ad6ea54fc091a5b75cfd650d543a885231f07c8282e99c34071",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2022/MUN_COM_usat_2022.xls"
+ },
+ "data/raw/registradors/sbd_2023.xls": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "ed518ebed1bf39635fa15401ec48df5313d2503fda5b9bcf675d06a311fb9931",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2023/MUN_COM_usat_4t23_acum.xls"
+ },
+ "data/raw/registradors/sbd_2024.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "2022aa9c0784bb41457c1bf7cac5492b447a24f2afaa1f6e1639b8aa27582cd7",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2024/MUN_COM_usat_4t24_acum.xlsx"
+ },
+ "data/raw/registradors/sbd_2025.xlsx": {
+  "descargado": "2026-11-29",
+  "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+  "sha256": "b224a0971ec0f4e9eec1a512657f8baaada530dc45a1f78d325e228154837a19",
+  "url": "https://habitatge.gencat.cat/web/.content/home/dades/estadistiques/01_Estadistiques_de_construccio_i_mercat_immobiliari/02_Compravenda_i_preu_de_venda/02_Compravendes_d_habitatges_registrades_i_el_preu_de_venda/2025/Trimestrals_per_municipis_2025.xlsx"
+ },
+ "data/raw/v2/2009_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "826a8aefb0765fc25aabaf8429c56e55cc366c20e966b2df7a44fd863e4a7cc8",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/88e0d095-c6e6-4488-8a42-b322d7eab25b/download/2009_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2009_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "627345e7dcd363b47f5a1a16006533c48d8b918b2e89630f06a60a69c3dfdee3",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/bb5d7cbc-7b50-416b-8cd3-9dc448d580d2/download/2009_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2009_opendata__HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "dea98619d30054cfd78c5137c9c7309a72c3e124ea788edb74871ed672c58e5a",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/2c970b06-2869-41db-9c1e-3f7efc76c2fb/download"
+ },
+ "data/raw/v2/2009_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "4ee17e963f41d698bd571d56f68e683340c7902f7a6028258e3777f977ae9e2a",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/40bb8a12-7b1c-4900-8639-c2a1a3919653/download"
+ },
+ "data/raw/v2/2010_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "ae9d7afa08ef83b48d88ea81d0f8370d768c84ea416150b1998bfe4ee6facb2a",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/0a3fadf9-73bf-441a-b792-78eaa8b45a15/download/2010_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2010_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "7f9e5a52713f3d6865a801493b9e1fa40b216c958c1c0891cb7f53c5e52423aa",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/264d9a04-b8ee-4166-bf57-b099b183c120/download/2010_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2010_opendata__HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "95f804c9bda23211838697a7f8fe2c28e4a17c70f31c0d160f12d9b7e2e69d11",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/9f409035-c979-44bd-a6a9-56c94c6589c2/download"
+ },
+ "data/raw/v2/2010_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "b9089a7cd4fc759aa30b4c60e84eb16488c88cd9860092b1dac8654057fbef30",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/9d5def02-2e86-4521-be4c-95218e6f886e/download"
+ },
+ "data/raw/v2/2011_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "7b916a5a4f0eee871349510af44b967eafd4f1ad1111343e2cf03ae2534e67e4",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/07ba14e7-fd12-4882-94a7-f57712345574/download/2011_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2011_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "9a8032b4079e2c7d82585b03bc2a52a87dce830c6a3b1c0cccc055127be20ff6",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/f35a88a9-0951-497c-aea8-2a4685479bf4/download/2011_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2011_opendata__HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "4322941ef8bf7b636ec9d44b06a42557a6c6bc85c9a1df7afc6368a70e7db0cf",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/21634406-fce8-4447-806e-f7ec7a28c9af/download"
+ },
+ "data/raw/v2/2011_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "8e941df4aa6339de5d3e7f4a917f2dfae60bb68dbe18b6f2f20aedbbc22dc489",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/7803eac4-fc3a-49d9-8d98-ec0d2439ebcd/download"
+ },
+ "data/raw/v2/2012_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "bbfd1d465e65ea92a68004d41f34266a62b125e8433b50d74a59a96411584b75",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/90baa26d-77e7-4fbc-8767-3a2f2f6d3173/download/2012_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2012_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "bf31c7ffd6d98d2fb9e773bc0b27d8815006f527d13ae1d4a71a430865068e1c",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/08e414cf-fb3c-4aab-b565-5afabc99e9bc/download/2012_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2012_opendata__HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "eaa9419cad372188c9facaa5bc6e4db07b6757f22ca6ec75efa8a8e33cb52b0c",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/8f58abdf-c115-4eb4-b467-1ed573d493fa/download"
+ },
+ "data/raw/v2/2012_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "ae6ce748de2b64de8fc4bca6c9066da62b315df90bc63ecf30ba01766abdb93e",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/a49d876c-fdcd-4922-919e-8b46d61a0b78/download"
+ },
+ "data/raw/v2/2013_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "c897e7f070d9ee7dbf523ecfe1de457259a69335013d30b2848252d3340b5d5c",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/b9a44cbb-c98f-4fb9-804e-97f152f732fc/download/2013_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2013_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "f496668570596c347b3d82f85c6636c285057e5bd0736195972482380aac555d",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/0b7f9f2d-e0f7-419b-a664-d13371ef8d22/download/2013_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2013_opendata__HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "37979626e934297b4f6808dcc9227d9acd0a344f24b7d06ac04e158cd103d76f",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/e3d8e11a-1e7c-41f9-a9a9-9b090d573383/download"
+ },
+ "data/raw/v2/2013_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "a1c51bff7f9dd31d6164952e04d7313e4fca1d4aa97a6fe21ab539c389287004",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/01d9e104-eef8-4bae-b6a3-cb79bcf95970/download"
+ },
+ "data/raw/v2/2014_CENS_ACTIVITATS_COMERCIALS.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "db78c4fed2a276ebeb894601c8c48331c7fc02a45d8580a18b76c6cc839eabfc",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/fe177673-0f83-42e7-b35a-ddea901be8bc/resource/0dbb7604-7078-44ac-a631-ccb29a9a6216/download/2014_cens_activitats_comercials.csv"
+ },
+ "data/raw/v2/2014_HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "50472d0fc5dc20d0f2d6f732da6a021a04665ea04baf5a4ae964db23b319c070",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/d2ba8c98-2872-4f11-8b3c-96a850a904d1/download"
+ },
+ "data/raw/v2/2014_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "9658da311d1631a4f14d64c528864d52a0132d17683c4dd1ab87fa9cd9fbecdf",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/c477286e-08cc-4641-908c-61c1618dc892/download/2014_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2014_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "63d2a96a26b044fefe9fbec40b6c10205d85a9d264508cc681a0ab2c76a35fd3",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/cce73b50-a7e8-4cc7-bbfe-edf74f42d52a/download/2014_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2014_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "585630945743b08a712afcd0fc8688c845348001b3d13b1182ef7a52ca5048ec",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/35163cda-aaae-4b26-9eb2-6d0f889ca12c/download"
+ },
+ "data/raw/v2/2015_HABITATGES_2NA_MA.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "c5b0d359e19028310e3942801f710a888e922ab21b25c268e10b7ca982a56872",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/59975890-c615-4080-8dd7-ef1406085590/resource/cd9118c6-427c-4390-8334-3670cc3f3f6a/download/2015_habitatges_2na_ma2015.csv"
+ },
+ "data/raw/v2/2015_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "a9ad948deb38c694a8b60569a55b9928dc9ebeeda052b1eafc66d7dfc9ebd33f",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/1f9bfa81-7e66-402d-960c-4d403630bc52/download/2015_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2015_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "bad224b9c68739542572554f1833a7ec475bebe69076e5fcc4110c93cf2439f5",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/5bd99a6d-dd04-4c3b-9a7f-6754916670ea/download/2015_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2015_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "e9e0232e8994d3db7b340a391c28bce46f62ae2e2a61f95d3a64d44d2ddae7b9",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/69ff47ed-dda1-4776-88fa-354e66b6d236/download"
+ },
+ "data/raw/v2/2016_CENS_LOCALS_PlantaBaixa.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "785c391c0c0b6165e645ff39b2173c8718cf4d6dbb0702036035f6cd91c3f19a",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/fe177673-0f83-42e7-b35a-ddea901be8bc/resource/e6e7610c-f35a-430f-8527-de0945a1fd96/download/2016_cens_locals_plantabaixa.csv"
+ },
+ "data/raw/v2/2016_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "f30404d6147ae4900db5b9b8770ac2463d04050a52549d8f851a885dad6fc148",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/b49973a8-6926-4648-a167-4db9e516b01f/download/2016_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2016_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "f318f1a3add1e3a4ac29c9b42aac2fb1a4f9aae49ab380d1e3dc4d453689ff03",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/56c06e2c-36db-4944-9e2a-f0aa71fb2450/download/2016_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2016_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "e6aa0f2e7d73f334a9e92ae5f7a4de85f1c3f753b8cc35d8ee4700325a8cacd4",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/757d866c-7382-4dce-a99e-5764ea3d7e7a/download"
+ },
+ "data/raw/v2/2017_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "fee1f31cc9019194772e854ae77702f4452bb314e28cf03d2567043999b1ed71",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/b993718a-291a-45bf-a7eb-5666c546889d/download/2017_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2017_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "c1f32f87911ac3f295369734df825224c621109867fe1f72a07e7675c90e1058",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/a915f8f2-2427-4ec0-8d27-bbe308c0917b/download/2017_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2017_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "29dbdae440da1b7892e0498b14df3c76b385ce2afb12a178e2957d5bfd65d926",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/976ef12c-f33a-4686-be31-0b9cb52ac08f/download"
+ },
+ "data/raw/v2/2018_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "5f70a999fb12d34322a5754aebdb91bfe168694d64612ccd5f6578aa9424a954",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/e93e3f00-1ded-414a-bb6f-1e78d041e141/download/2018_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2018_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "f9df8c5d5b06ca6f43cb78fe79c7017ac3941f2569ba7faaf273d00204528738",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/c84953ae-ca33-4520-9d15-3c3fd0cc07d8/download/2018_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2018_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "d1f6e3896b73e48abe59c149f3f90f29c1b4ec3d1cab3885ac0e4cc4b797bb15",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/c10c571d-a96d-4d2e-8f07-4c9e05a28df5/download"
+ },
+ "data/raw/v2/2019_CensComercialBCN_Detall.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "5b771f1e250fe9563913138d847f6343e49bfe02e8a32d4fae96ea65008e8d4d",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/fe177673-0f83-42e7-b35a-ddea901be8bc/resource/d5225049-f07f-4ab9-a737-b8066f7d0915/download/2019_censcomercialbcn_detall.csv"
+ },
+ "data/raw/v2/2019_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "3ceba4a56f6c7ea8dc54b9e7dd8f35c61d7f12870c54f1f4482a94e4d476bbe7",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/0f7bda9a-4247-489f-ab8d-866f81b5c80c/download/2019_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2019_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "09326247b50217bed0962f620e1b4637c098f33e3158a2d1185a01e02ad4c7db",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/52b5727b-d0c2-497c-b280-f76b20ac6688/download/2019_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2019_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "09d4648977b40a1c6ce9ad4c7c9bb60b5585ed44efaa832844cda124feae4712",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/5b96d680-76bc-4249-9c8b-acf8454af5ef/download"
+ },
+ "data/raw/v2/2020_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "2d6ec9399ee448f282f6f24b27b5f90e1f84f51402b56ea230fb59352e40fda3",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/2f10a9ce-751c-455f-a996-ef15e1908c22/download/2020_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2020_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "a59721aea2a8065a9c0bf712bd2094694537b6623320bf8af45a8e8aeb1b9dd3",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/0906c6f5-283f-4046-b971-b5aa044816a1/download/2020_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2020_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "ad9eacd9d9a9cb70d7f9b5d5cef7086b089227b0d094c5343ed2203d5963dbc7",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/7c4315df-a383-4b3e-a441-841e0c4aabf2/download"
+ },
+ "data/raw/v2/2021_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "c3f6ad70a1e5906cc863ac15eef7ab61890bb36636e11ec63caeae2bd449b156",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/ed1a734f-8b7a-426c-9c5e-f07bfa50a9ea/download/2021_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2021_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "67ea9a5f57d255e4b3aa637829428bb9830da2ff6406f12b05b31bf7b4922fcb",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/22e8a5b0-43ae-4cd2-983a-491c027560db/download/2021_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2021_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "d51ddc5b877d4b17c5363b804e1e54ee56d0a091acfd99d4932af0b8c967cee9",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/86ab6583-6c83-412c-bdce-8b52077a821a/download"
+ },
+ "data/raw/v2/2022_CensComercialBCN.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "4e6f29376d7e405eb3bbd5589c065bfdb0e6413237d4a0e0e43f168879465336",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/fe177673-0f83-42e7-b35a-ddea901be8bc/resource/99764d55-b1be-4281-b822-4277442cc721/download/220930_censcomercialbcn_opendata_2022_v10_mod.csv"
+ },
+ "data/raw/v2/2022_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "755c181c2cfdfbec686d3e2fe72f1f1c167fbd4d1142d5b3bb54bcaa1713b392",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/350001fb-01ed-4997-b6ff-197071480925/download/2022_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2022_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "7a290f0e76292dbd3629591ed895d800ca1681bd8e2c9f0ecf225188f84c637b",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/2565a707-e00a-4ded-8d7b-e1e0b5b73793/download/2022_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2022_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "fd706bb971b8367911bf0b6377255b99671c3922a28f480903ef3725b90903cf",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/3c363b84-4bfa-4e67-addf-5a0fa4b3c388/download"
+ },
+ "data/raw/v2/2023_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "0165555ab4438916b47682fce7eb96ac03be53b5cf462bff1c01d0f86614c649",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/57199e50-0ddc-48d7-997c-8fe550966a48/download/2023_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2023_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "d631f54b0e733c24e225a6272b8555974d3a8137a0acd7e0694b27a1b0712809",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/e18560a4-6ed6-4aa1-8921-e7e15a388f1b/download/2023_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2023_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "cdc6009ab68e6da0d19150e675fbf8b4859818931b152fc312014660f4e4b761",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/d0e4ec78-e274-4300-a3bc-cb85cf79014d/download"
+ },
+ "data/raw/v2/2024_CensComercial_BCN.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "b3517720f009b8d4fe2a51251fa48c3d66054dbb7bb27faf9014a1a3b5b752b6",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/fe177673-0f83-42e7-b35a-ddea901be8bc/resource/38babeec-5c47-43d3-84e7-b13a4b89004f/download/241021_censcomercialbcn_opendata_2024_v5.csv"
+ },
+ "data/raw/v2/2024_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "96b801153117e9276fb1c5bf4cd460c56fee935fe138e7de7ee6d1e619f2baeb",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/eacedf39-58b0-4b73-9dc9-4c4fe96025c4/download/2024_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2024_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "5987f5eb234bc3959a3ecb5750b9fc20c830a665931715305ed5d36f4b759694",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/10f17444-f8d5-4490-b62a-d158c0bb24fa/download/2024_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2024_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "9ca5af27bf7808bceb3a1021083daa897ada12a08159bc6abe8b9d0460fd132d",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/3febe572-f530-4f89-8e9c-5c23c7d3d807/download"
+ },
+ "data/raw/v2/2025_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "6cc4530c4f02c0a31dc29ae3c4f9bdef9c2a26d24c6ccabd3d39922675b1c315",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/f04afdb9-bd1e-4a83-b837-83b2dc2f6a4f/download"
+ },
+ "data/raw/v2/2025_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "79f8cf92add919add1d0ece4c624d8410b6cb7cc328477c342d7d0615b472e09",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/4e5b2877-0ddf-4c6d-b176-9911e2a45881/download"
+ },
+ "data/raw/v2/2025_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "da10c35db75d67cc1a0ef49128c37b3ecb298b270c4c8d59b9067bced140415f",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/30d95868-7968-4a26-bf9b-9eaee53b2e3f/download"
+ },
+ "data/raw/v2/2026_Loc_hab_any_con.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "6415251aeabed1f19cd173cc63e2e79c03311f98c92ae15b12de2bbf32e7439e",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/50e0edf3-c999-464a-afc2-0af71140fd0b/download/2026_loc_hab_any_con.csv"
+ },
+ "data/raw/v2/2026_Loc_hab_sup.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "8497da86b3bc51780410cc6f6bcdb8fec41254fb048a266393cfd0f848eb5f09",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/e2424d15-fdb6-4bae-b7ac-4be2a9886790/resource/3d4590ec-8204-46ed-9d7c-7b0878ff943f/download/2026_loc_hab_sup.csv"
+ },
+ "data/raw/v2/2026_pad_mdbas_sexe.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "edc4fb6f984f02518629459c36723d97717e5cdab14273ab37dea9e301d787e5",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/16c11ddf-a783-4b64-aa68-3dc83dc70379/resource/3057b89d-9713-4001-8f07-a6fb122a152b/download"
+ },
+ "data/raw/v2/bis_es_real.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "BIS: ver condiciones de uso de bis.org",
+  "sha256": "0fca369afd887704b14fc84d26511c92ec4466b7d9fcb6c7d3936880acc11d3a",
+  "url": "https://stats.bis.org/api/v1/data/WS_SPP/Q.ES.R.628/all?format=csv"
+ },
+ "data/raw/v2/eurostat_confianza_es.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Eurostat: reutilización permitida citando la fuente",
+  "sha256": "7364e478950f32ade510d9934590b356c3379e7455661d81d2a3c600070032a1",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_bsco_m/M.BS-CSMCI.SA.BAL.ES?format=SDMX-CSV&startPeriod=1980-01"
+ },
+ "data/raw/v2/h2maveanualt1b.csv": {
+  "descargado": "2026-11-29",
+  "licencia": "Creative Commons Attribution 4.0",
+  "sha256": "c1950b1a3174acc20b29857caa04cc236c0c1ebfca5480aefe31d895e66f0956",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bcffb517-0fb9-4e6d-87eb-06cc666c6768/resource/6c79de54-36a1-413d-8512-76630a5cda2d/download/h2maveanualt1b.csv"
+ }
+}

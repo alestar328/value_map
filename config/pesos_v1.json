@@ -15,6 +15,13 @@
     "noticias_peso": 0.20,
     "noticias_min_meses": 6
   },
+  "dinamica": {
+    "_nota": "Si la zona sube o baja (plan): crecimiento del alquiler por m² (Incasòl, contratos reales) entre la media de 'años_media' años que acaban 'separacion_años' antes y la media de los últimos 'años_media' años publicados (hoy 2017-19 frente a 2023-25: compara medias de 3 años y deja fuera el bache de la COVID). Más crecimiento = nota más alta. Un barrio sin 'min_contratos' en alguno de esos años se queda sin dato. Solo Barcelona: Sabadell no tiene alquiler por barrio.",
+    "metrica": "incasol_lloguer_eur_m2",
+    "años_media": 3,
+    "separacion_años": 6,
+    "min_contratos": 30
+  },
   "ventana_años": 3,
   "trafico_minimo_sucesos": 5,
   "referencia_min_dentro": 0.5,

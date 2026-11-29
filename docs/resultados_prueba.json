@@ -1,0 +1,926 @@
+{
+ "barcelona": [
+  {
+   "horizonte": 1,
+   "partidas": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "metodos": {
+    "A": {
+     "error_pct": 9.0,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 82.8,
+     "años_cobertura": 9,
+     "por_año": {
+      "2016": {
+       "barrios": 61,
+       "error_pct": 16.55,
+       "parejas_pct": null,
+       "cobertura_pct": 60.7,
+       "rango_pct": [
+        -9.1,
+        22.1
+       ]
+      },
+      "2017": {
+       "barrios": 63,
+       "error_pct": 11.3,
+       "parejas_pct": null,
+       "cobertura_pct": 84.1,
+       "rango_pct": [
+        -7.3,
+        25.3
+       ]
+      },
+      "2018": {
+       "barrios": 63,
+       "error_pct": 6.36,
+       "parejas_pct": null,
+       "cobertura_pct": 87.3,
+       "rango_pct": [
+        -6.3,
+        25.4
+       ]
+      },
+      "2019": {
+       "barrios": 61,
+       "error_pct": 7.05,
+       "parejas_pct": null,
+       "cobertura_pct": 80.3,
+       "rango_pct": [
+        -6.3,
+        24.7
+       ]
+      },
+      "2020": {
+       "barrios": 61,
+       "error_pct": 8.27,
+       "parejas_pct": null,
+       "cobertura_pct": 67.2,
+       "rango_pct": [
+        -7.2,
+        23.6
+       ]
+      },
+      "2021": {
+       "barrios": 64,
+       "error_pct": 7.55,
+       "parejas_pct": null,
+       "cobertura_pct": 87.5,
+       "rango_pct": [
+        -8.9,
+        22.7
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 7.36,
+       "parejas_pct": null,
+       "cobertura_pct": 84.4,
+       "rango_pct": [
+        -8.8,
+        22.5
+       ]
+      },
+      "2023": {
+       "barrios": 63,
+       "error_pct": 7.24,
+       "parejas_pct": null,
+       "cobertura_pct": 96.8,
+       "rango_pct": [
+        -8.9,
+        21.9
+       ]
+      },
+      "2024": {
+       "barrios": 62,
+       "error_pct": 9.28,
+       "parejas_pct": null,
+       "cobertura_pct": 96.8,
+       "rango_pct": [
+        -8.4,
+        21.6
+       ]
+      }
+     }
+    },
+    "B": {
+     "error_pct": 8.63,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 77.2,
+     "años_cobertura": 9,
+     "por_año": {
+      "2016": {
+       "barrios": 61,
+       "error_pct": 11.44,
+       "parejas_pct": null,
+       "cobertura_pct": 65.6,
+       "rango_pct": [
+        -8.7,
+        16.2
+       ]
+      },
+      "2017": {
+       "barrios": 63,
+       "error_pct": 8.02,
+       "parejas_pct": null,
+       "cobertura_pct": 73.0,
+       "rango_pct": [
+        -6.0,
+        20.5
+       ]
+      },
+      "2018": {
+       "barrios": 63,
+       "error_pct": 9.48,
+       "parejas_pct": null,
+       "cobertura_pct": 50.8,
+       "rango_pct": [
+        -7.3,
+        19.1
+       ]
+      },
+      "2019": {
+       "barrios": 61,
+       "error_pct": 10.93,
+       "parejas_pct": null,
+       "cobertura_pct": 72.1,
+       "rango_pct": [
+        -11.3,
+        17.6
+       ]
+      },
+      "2020": {
+       "barrios": 61,
+       "error_pct": 9.51,
+       "parejas_pct": null,
+       "cobertura_pct": 73.8,
+       "rango_pct": [
+        -12.4,
+        16.4
+       ]
+      },
+      "2021": {
+       "barrios": 64,
+       "error_pct": 7.14,
+       "parejas_pct": null,
+       "cobertura_pct": 85.9,
+       "rango_pct": [
+        -13.0,
+        15.9
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 7.32,
+       "parejas_pct": null,
+       "cobertura_pct": 89.1,
+       "rango_pct": [
+        -12.6,
+        15.9
+       ]
+      },
+      "2023": {
+       "barrios": 63,
+       "error_pct": 6.42,
+       "parejas_pct": null,
+       "cobertura_pct": 88.9,
+       "rango_pct": [
+        -12.6,
+        15.5
+       ]
+      },
+      "2024": {
+       "barrios": 62,
+       "error_pct": 7.45,
+       "parejas_pct": null,
+       "cobertura_pct": 95.2,
+       "rango_pct": [
+        -12.2,
+        15.6
+       ]
+      }
+     }
+    },
+    "C": {
+     "error_pct": 9.27,
+     "parejas_pct": 39.5,
+     "años_parejas_sobre_50": 1,
+     "cobertura_pct": 81.8,
+     "años_cobertura": 9,
+     "por_año": {
+      "2016": {
+       "barrios": 61,
+       "error_pct": 11.64,
+       "parejas_pct": 45.6,
+       "cobertura_pct": 83.6,
+       "rango_pct": [
+        -11.6,
+        22.5
+       ]
+      },
+      "2017": {
+       "barrios": 63,
+       "error_pct": 8.91,
+       "parejas_pct": 41.7,
+       "cobertura_pct": 77.8,
+       "rango_pct": [
+        -8.5,
+        24.3
+       ]
+      },
+      "2018": {
+       "barrios": 63,
+       "error_pct": 10.58,
+       "parejas_pct": 37.4,
+       "cobertura_pct": 57.1,
+       "rango_pct": [
+        -9.6,
+        22.0
+       ]
+      },
+      "2019": {
+       "barrios": 61,
+       "error_pct": 11.91,
+       "parejas_pct": 45.3,
+       "cobertura_pct": 77.0,
+       "rango_pct": [
+        -12.5,
+        20.2
+       ]
+      },
+      "2020": {
+       "barrios": 61,
+       "error_pct": 9.72,
+       "parejas_pct": 51.2,
+       "cobertura_pct": 83.6,
+       "rango_pct": [
+        -14.0,
+        17.7
+       ]
+      },
+      "2021": {
+       "barrios": 64,
+       "error_pct": 8.37,
+       "parejas_pct": 32.6,
+       "cobertura_pct": 85.9,
+       "rango_pct": [
+        -14.2,
+        16.9
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 8.17,
+       "parejas_pct": 34.2,
+       "cobertura_pct": 89.1,
+       "rango_pct": [
+        -13.7,
+        16.9
+       ]
+      },
+      "2023": {
+       "barrios": 63,
+       "error_pct": 6.97,
+       "parejas_pct": 33.0,
+       "cobertura_pct": 88.9,
+       "rango_pct": [
+        -13.4,
+        16.7
+       ]
+      },
+      "2024": {
+       "barrios": 62,
+       "error_pct": 7.15,
+       "parejas_pct": 34.4,
+       "cobertura_pct": 93.5,
+       "rango_pct": [
+        -12.7,
+        16.8
+       ]
+      }
+     }
+    },
+    "D": {
+     "error_pct": 8.86,
+     "parejas_pct": 60.5,
+     "años_parejas_sobre_50": 9,
+     "cobertura_pct": 74.6,
+     "años_cobertura": 9,
+     "por_año": {
+      "2016": {
+       "barrios": 61,
+       "error_pct": 12.07,
+       "parejas_pct": 52.8,
+       "cobertura_pct": 42.6,
+       "rango_pct": [
+        -7.2,
+        12.9
+       ]
+      },
+      "2017": {
+       "barrios": 63,
+       "error_pct": 7.98,
+       "parejas_pct": 61.4,
+       "cobertura_pct": 68.3,
+       "rango_pct": [
+        -5.5,
+        21.2
+       ]
+      },
+      "2018": {
+       "barrios": 63,
+       "error_pct": 10.73,
+       "parejas_pct": 63.7,
+       "cobertura_pct": 42.9,
+       "rango_pct": [
+        -7.6,
+        18.4
+       ]
+      },
+      "2019": {
+       "barrios": 61,
+       "error_pct": 12.51,
+       "parejas_pct": 65.0,
+       "cobertura_pct": 72.1,
+       "rango_pct": [
+        -12.4,
+        16.8
+       ]
+      },
+      "2020": {
+       "barrios": 61,
+       "error_pct": 10.49,
+       "parejas_pct": 50.5,
+       "cobertura_pct": 77.0,
+       "rango_pct": [
+        -14.0,
+        16.0
+       ]
+      },
+      "2021": {
+       "barrios": 64,
+       "error_pct": 6.5,
+       "parejas_pct": 62.2,
+       "cobertura_pct": 90.6,
+       "rango_pct": [
+        -15.0,
+        14.9
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 6.85,
+       "parejas_pct": 64.8,
+       "cobertura_pct": 93.8,
+       "rango_pct": [
+        -14.2,
+        14.6
+       ]
+      },
+      "2023": {
+       "barrios": 63,
+       "error_pct": 6.09,
+       "parejas_pct": 58.8,
+       "cobertura_pct": 88.9,
+       "rango_pct": [
+        -13.8,
+        13.9
+       ]
+      },
+      "2024": {
+       "barrios": 62,
+       "error_pct": 6.53,
+       "parejas_pct": 65.5,
+       "cobertura_pct": 95.2,
+       "rango_pct": [
+        -12.8,
+        14.0
+       ]
+      }
+     }
+    },
+    "Dbis": {
+     "error_pct": 9.04,
+     "parejas_pct": 50.6,
+     "años_parejas_sobre_50": 4,
+     "cobertura_pct": 74.7,
+     "años_cobertura": 8,
+     "por_año": {
+      "2016": {
+       "barrios": 61,
+       "error_pct": 11.87,
+       "parejas_pct": 43.7
+      },
+      "2017": {
+       "barrios": 63,
+       "error_pct": 8.27,
+       "parejas_pct": 50.2,
+       "cobertura_pct": 27.0,
+       "rango_pct": [
+        2.9,
+        26.2
+       ]
+      },
+      "2018": {
+       "barrios": 63,
+       "error_pct": 11.29,
+       "parejas_pct": 49.6,
+       "cobertura_pct": 41.3,
+       "rango_pct": [
+        -7.3,
+        22.2
+       ]
+      },
+      "2019": {
+       "barrios": 61,
+       "error_pct": 12.02,
+       "parejas_pct": 57.5,
+       "cobertura_pct": 75.4,
+       "rango_pct": [
+        -13.8,
+        19.0
+       ]
+      },
+      "2020": {
+       "barrios": 61,
+       "error_pct": 10.16,
+       "parejas_pct": 50.6,
+       "cobertura_pct": 86.9,
+       "rango_pct": [
+        -15.9,
+        17.8
+       ]
+      },
+      "2021": {
+       "barrios": 64,
+       "error_pct": 7.21,
+       "parejas_pct": 49.4,
+       "cobertura_pct": 90.6,
+       "rango_pct": [
+        -15.9,
+        15.9
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 7.34,
+       "parejas_pct": 49.6,
+       "cobertura_pct": 92.2,
+       "rango_pct": [
+        -14.9,
+        15.7
+       ]
+      },
+      "2023": {
+       "barrios": 63,
+       "error_pct": 6.42,
+       "parejas_pct": 45.9,
+       "cobertura_pct": 88.9,
+       "rango_pct": [
+        -14.5,
+        14.9
+       ]
+      },
+      "2024": {
+       "barrios": 62,
+       "error_pct": 6.81,
+       "parejas_pct": 59.1,
+       "cobertura_pct": 95.2,
+       "rango_pct": [
+        -13.6,
+        15.1
+       ]
+      }
+     }
+    }
+   },
+   "criterios": {
+    "1_años": true,
+    "2_error": false,
+    "3_parejas": true,
+    "4_cobertura": true,
+    "5_control": false,
+    "resultado": "no se da por bueno"
+   }
+  },
+  {
+   "horizonte": 3,
+   "partidas": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "metodos": {
+    "A": {
+     "error_pct": 11.29,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 60.4,
+     "años_cobertura": 5,
+     "por_año": {
+      "2018": {
+       "barrios": 62,
+       "error_pct": 11.8,
+       "parejas_pct": null,
+       "cobertura_pct": 41.9,
+       "rango_pct": [
+        5.3,
+        58.2
+       ]
+      },
+      "2019": {
+       "barrios": 62,
+       "error_pct": 9.74,
+       "parejas_pct": null,
+       "cobertura_pct": 24.2,
+       "rango_pct": [
+        11.0,
+        56.3
+       ]
+      },
+      "2020": {
+       "barrios": 62,
+       "error_pct": 7.14,
+       "parejas_pct": null,
+       "cobertura_pct": 46.8,
+       "rango_pct": [
+        3.8,
+        51.5
+       ]
+      },
+      "2021": {
+       "barrios": 63,
+       "error_pct": 11.91,
+       "parejas_pct": null,
+       "cobertura_pct": 95.2,
+       "rango_pct": [
+        -3.4,
+        49.6
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 15.87,
+       "parejas_pct": null,
+       "cobertura_pct": 93.8,
+       "rango_pct": [
+        -5.8,
+        48.7
+       ]
+      }
+     }
+    },
+    "B": {
+     "error_pct": 19.09,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 57.1,
+     "años_cobertura": 5,
+     "por_año": {
+      "2018": {
+       "barrios": 62,
+       "error_pct": 36.2,
+       "parejas_pct": null,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        6.5,
+        42.8
+       ]
+      },
+      "2019": {
+       "barrios": 62,
+       "error_pct": 27.93,
+       "parejas_pct": null,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        2.0,
+        38.7
+       ]
+      },
+      "2020": {
+       "barrios": 62,
+       "error_pct": 9.35,
+       "parejas_pct": null,
+       "cobertura_pct": 93.5,
+       "rango_pct": [
+        -19.2,
+        34.9
+       ]
+      },
+      "2021": {
+       "barrios": 63,
+       "error_pct": 9.76,
+       "parejas_pct": null,
+       "cobertura_pct": 96.8,
+       "rango_pct": [
+        -29.0,
+        32.5
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 12.23,
+       "parejas_pct": null,
+       "cobertura_pct": 95.3,
+       "rango_pct": [
+        -29.6,
+        31.0
+       ]
+      }
+     }
+    },
+    "C": {
+     "error_pct": 22.64,
+     "parejas_pct": 36.9,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 58.5,
+     "años_cobertura": 5,
+     "por_año": {
+      "2018": {
+       "barrios": 62,
+       "error_pct": 40.08,
+       "parejas_pct": 38.1,
+       "cobertura_pct": 4.8,
+       "rango_pct": [
+        -8.0,
+        72.4
+       ]
+      },
+      "2019": {
+       "barrios": 62,
+       "error_pct": 32.2,
+       "parejas_pct": 39.6,
+       "cobertura_pct": 8.1,
+       "rango_pct": [
+        -8.2,
+        56.7
+       ]
+      },
+      "2020": {
+       "barrios": 62,
+       "error_pct": 12.97,
+       "parejas_pct": 36.4,
+       "cobertura_pct": 93.5,
+       "rango_pct": [
+        -23.6,
+        47.5
+       ]
+      },
+      "2021": {
+       "barrios": 63,
+       "error_pct": 12.89,
+       "parejas_pct": 34.0,
+       "cobertura_pct": 96.8,
+       "rango_pct": [
+        -32.1,
+        42.3
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 15.05,
+       "parejas_pct": 36.4,
+       "cobertura_pct": 89.1,
+       "rango_pct": [
+        -32.4,
+        41.0
+       ]
+      }
+     }
+    },
+    "D": {
+     "error_pct": 21.58,
+     "parejas_pct": 61.8,
+     "años_parejas_sobre_50": 5,
+     "cobertura_pct": 16.7,
+     "años_cobertura": 3,
+     "por_año": {
+      "2018": {
+       "barrios": 62,
+       "error_pct": 41.38,
+       "parejas_pct": 64.6
+      },
+      "2019": {
+       "barrios": 62,
+       "error_pct": 35.01,
+       "parejas_pct": 60.4
+      },
+      "2020": {
+       "barrios": 62,
+       "error_pct": 13.91,
+       "parejas_pct": 54.7,
+       "cobertura_pct": 50.0,
+       "rango_pct": [
+        -31.2,
+        -10.8
+       ]
+      },
+      "2021": {
+       "barrios": 63,
+       "error_pct": 7.43,
+       "parejas_pct": 63.6,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        -37.4,
+        -11.6
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 10.16,
+       "parejas_pct": 65.8,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        -37.2,
+        -12.2
+       ]
+      }
+     }
+    },
+    "Dbis": {
+     "error_pct": 22.2,
+     "parejas_pct": 51.5,
+     "años_parejas_sobre_50": 4,
+     "cobertura_pct": 0.0,
+     "años_cobertura": 2,
+     "por_año": {
+      "2018": {
+       "barrios": 62,
+       "error_pct": 42.03,
+       "parejas_pct": 56.8
+      },
+      "2019": {
+       "barrios": 62,
+       "error_pct": 34.43,
+       "parejas_pct": 53.3
+      },
+      "2020": {
+       "barrios": 62,
+       "error_pct": 14.25,
+       "parejas_pct": 44.9
+      },
+      "2021": {
+       "barrios": 63,
+       "error_pct": 8.72,
+       "parejas_pct": 50.9,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        -40.4,
+        -17.1
+       ]
+      },
+      "2022": {
+       "barrios": 64,
+       "error_pct": 11.56,
+       "parejas_pct": 51.6,
+       "cobertura_pct": 0.0,
+       "rango_pct": [
+        -39.9,
+        -14.8
+       ]
+      }
+     }
+    }
+   },
+   "criterios": {
+    "1_años": true,
+    "2_error": false,
+    "3_parejas": true,
+    "4_cobertura": false,
+    "5_control": false,
+    "resultado": "no se da por bueno"
+   }
+  },
+  {
+   "horizonte": 5,
+   "partidas": [
+    2020
+   ],
+   "metodos": {
+    "A": {
+     "error_pct": 16.52,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 11.3,
+     "años_cobertura": 1,
+     "por_año": {
+      "2020": {
+       "barrios": 62,
+       "error_pct": 16.52,
+       "parejas_pct": null,
+       "cobertura_pct": 11.3,
+       "rango_pct": [
+        30.7,
+        83.9
+       ]
+      }
+     }
+    },
+    "B": {
+     "error_pct": 7.2,
+     "parejas_pct": null,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 64.5,
+     "años_cobertura": 1,
+     "por_año": {
+      "2020": {
+       "barrios": 62,
+       "error_pct": 7.2,
+       "parejas_pct": null,
+       "cobertura_pct": 64.5,
+       "rango_pct": [
+        1.2,
+        50.0
+       ]
+      }
+     }
+    },
+    "C": {
+     "error_pct": 10.88,
+     "parejas_pct": 49.6,
+     "años_parejas_sobre_50": 0,
+     "cobertura_pct": 96.8,
+     "años_cobertura": 1,
+     "por_año": {
+      "2020": {
+       "barrios": 62,
+       "error_pct": 10.88,
+       "parejas_pct": 49.6,
+       "cobertura_pct": 96.8,
+       "rango_pct": [
+        -21.1,
+        111.8
+       ]
+      }
+     }
+    },
+    "D": {
+     "error_pct": 8.02,
+     "parejas_pct": 62.2,
+     "años_parejas_sobre_50": 1,
+     "cobertura_pct": null,
+     "años_cobertura": 0,
+     "por_año": {
+      "2020": {
+       "barrios": 62,
+       "error_pct": 8.02,
+       "parejas_pct": 62.2
+      }
+     }
+    },
+    "Dbis": {
+     "error_pct": 7.45,
+     "parejas_pct": 57.1,
+     "años_parejas_sobre_50": 1,
+     "cobertura_pct": null,
+     "años_cobertura": 0,
+     "por_año": {
+      "2020": {
+       "barrios": 62,
+       "error_pct": 7.45,
+       "parejas_pct": 57.1
+      }
+     }
+    }
+   },
+   "criterios": {
+    "1_años": false,
+    "2_error": false,
+    "3_parejas": true,
+    "4_cobertura": false,
+    "5_control": true,
+    "resultado": "evidencia insuficiente"
+   }
+  }
+ ],
+ "sabadell": {
+  "1": {
+   "partidas": 11,
+   "A": 6.96,
+   "B": 8.15
+  },
+  "3": {
+   "partidas": 9,
+   "A": 14.06,
+   "B": 24.53
+  },
+  "5": {
+   "partidas": 7,
+   "A": 20.77,
+   "B": 44.08
+  }
+ }
+}

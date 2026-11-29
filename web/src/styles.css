@@ -1,0 +1,185 @@
+:root {
+  --superficie: #ffffff;
+  --plano: #f9f9f9;
+  --tinta: #191919;
+  --tinta-2: #666666;
+  --linea: #e7e7e7;
+  --acento: #1757ac;
+  --aviso-fondo: #fff4dc;
+  --aviso-borde: #fbb315;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--plano);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+
+.cabecera {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 16px; background: var(--superficie); border-bottom: 1px solid var(--linea);
+}
+.titulo h1 { font-size: 18px; margin: 0; }
+.periodo { font-size: 13px; color: var(--tinta-2); }
+
+.ciudades, .bloques { display: flex; gap: 6px; flex-wrap: wrap; }
+.bloques { padding: 8px 16px; background: var(--superficie); border-bottom: 1px solid var(--linea); }
+
+button {
+  font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--tinta-2); }
+button.activo { background: var(--tinta); color: #ffffff; border-color: var(--tinta); }
+button:disabled { color: #b0b0b0; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.aviso {
+  margin: 8px 16px 0; padding: 8px 12px; font-size: 14px;
+  background: var(--aviso-fondo); border-left: 4px solid var(--aviso-borde); border-radius: 4px;
+}
+
+.cuerpo { flex: 1; display: flex; min-height: 0; padding: 8px 16px 16px; gap: 12px; }
+.mapa { flex: 1; min-width: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--linea); }
+.lateral {
+  width: 340px; flex-shrink: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+}
+.lateral > section {
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px;
+}
+
+.leyenda .escala { display: flex; gap: 2px; }
+.leyenda .escala span { flex: 1; height: 14px; border-radius: 2px; }
+.leyenda .escala span:first-child { border-radius: 4px 2px 2px 4px; }
+.leyenda .escala span:last-child { border-radius: 2px 4px 4px 2px; }
+.leyenda .marcas { display: flex; justify-content: space-between; font-size: 11px; color: var(--tinta-2); margin-top: 2px; }
+.leyenda .extremos { display: flex; justify-content: space-between; font-size: 12px; color: var(--tinta-2); margin-top: 4px; }
+.leyenda .claves { display: flex; gap: 16px; font-size: 12px; color: var(--tinta-2); margin-top: 8px; }
+.muestra { display: inline-block; width: 18px; height: 12px; vertical-align: -2px; margin-right: 4px; border-radius: 2px; }
+.muestra.discontinua { border: 1.5px dashed var(--tinta); }
+.muestra.vacia { border: 1px solid #b0b0b0; background: transparent; }
+
+.ayuda p { font-size: 14px; line-height: 1.45; margin: 0 0 8px; color: var(--tinta); }
+.ayuda p:last-child { margin-bottom: 0; }
+
+.ficha { position: relative; }
+.ficha h2 { font-size: 17px; margin: 0 28px 2px 0; }
+.ficha .sub { font-size: 12px; color: var(--tinta-2); margin: 0 0 10px; word-break: break-all; }
+.ficha .cerrar {
+  position: absolute; top: 8px; right: 8px; padding: 0 8px; font-size: 18px; line-height: 26px; border: none;
+}
+.nota-total { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.nota-total .chip { width: 14px; height: 14px; border-radius: 3px; align-self: center; border: 1px solid var(--linea); }
+.nota-total .valor { font-size: 34px; font-weight: 700; }
+.nota-total .de { color: var(--tinta-2); margin-right: 6px; }
+.explica { font-size: 13px; margin: 6px 0 10px; color: var(--tinta-2); }
+.explica.baja { color: var(--tinta); background: var(--aviso-fondo); padding: 6px 8px; border-radius: 4px; }
+
+.confianza { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #f0f0f0; white-space: nowrap; }
+.confianza.alta { background: #e3f0fd; }
+.confianza.baja { background: var(--aviso-fondo); }
+
+.tabla-bloques { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabla-bloques th { text-align: left; font-weight: 600; color: var(--tinta-2); font-size: 12px; padding: 4px 4px 4px 0; border-bottom: 1px solid var(--linea); }
+.tabla-bloques td { padding: 5px 4px 5px 0; border-bottom: 1px solid var(--linea); }
+.tabla-bloques .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.tabla-bloques .barra { display: flex; align-items: center; gap: 6px; min-width: 96px; }
+.tabla-bloques .pista { flex: 1; height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; }
+.tabla-bloques .pista span {
+  display: block; height: 100%; border-radius: 0 4px 4px 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); /* sin borde, el gris de las notas intermedias no se ve */
+}
+.tabla-bloques .sin { color: #9c9c9c; font-size: 12px; }
+.tabla-bloques .confianza { font-size: 11px; padding: 1px 6px; }
+.nota-pie { font-size: 12px; color: var(--tinta-2); margin: 8px 0 0; }
+.contexto { font-size: 13px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); line-height: 1.4; }
+
+.maplibregl-popup.tooltip .maplibregl-popup-content {
+  font: 13px system-ui, sans-serif; color: var(--tinta); padding: 6px 10px; border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cargando, .error { padding: 24px; font-size: 15px; }
+
+
+/* T10 · Buscador de direcciones y descarga de la ficha */
+.buscador { position: relative; flex: 1; max-width: 460px; }
+.buscador input {
+  width: 100%; font: inherit; font-size: 14px; padding: 7px 12px;
+  border: 1px solid var(--linea); border-radius: 6px; background: var(--superficie); color: var(--tinta);
+}
+.buscador input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.buscador-lista {
+  position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px 0;
+  list-style: none; background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.buscador-lista li { padding: 7px 12px; font-size: 14px; cursor: pointer; }
+.buscador-lista li.activo, .buscador-lista li:hover { background: #f0f0f0; }
+.buscador-lista li.estado { color: var(--tinta-2); cursor: default; background: none; }
+
+.descarga h3 { font-size: 15px; margin: 0 0 8px; }
+.descarga p { font-size: 13px; margin: 0; color: var(--tinta-2); }
+.descarga label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--tinta-2); margin-bottom: 8px; }
+.descarga label input {
+  font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 6px; color: var(--tinta);
+}
+.descarga button { width: 100%; }
+.descarga .error-descarga { color: var(--tinta); background: var(--aviso-fondo); padding: 6px 8px; border-radius: 4px; margin-top: 8px; }
+.descarga .ok-descarga { margin-top: 8px; }
+.descarga button.activo:disabled { background: #b0b0b0; border-color: #b0b0b0; color: #ffffff; }
+.contexto p { margin: 4px 0 0; }
+
+/* Leyenda "¿Qué mide?" por bloque */
+.bloques button.sin-datos { color: #9c9c9c; border-style: dashed; }
+.bloques button.sin-datos.activo { color: #ffffff; }
+.bloques button.consultado { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.que-mide { background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 14px; }
+.que-mide summary { cursor: pointer; font-size: 14px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.que-mide summary .peso { margin-left: auto; font-size: 12px; color: var(--tinta-2); }
+.que-mide .resumen { font-size: 13px; margin: 8px 0; line-height: 1.4; }
+.que-mide h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tinta-2); margin: 12px 0 4px; }
+.que-mide ul { margin: 0; padding: 0; list-style: none; }
+.que-mide .indicadores li { padding: 6px 0; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 2px; }
+.que-mide .indicadores li:last-child { border-bottom: none; }
+.que-mide .nombre { font-size: 13px; font-weight: 600; }
+.que-mide .detalle { font-size: 12.5px; line-height: 1.35; }
+.que-mide .meta { font-size: 11.5px; color: var(--tinta-2); line-height: 1.35; }
+.que-mide .lista li { font-size: 12.5px; line-height: 1.4; padding: 2px 0 2px 12px; position: relative; }
+.que-mide .lista li::before { content: "·"; position: absolute; left: 2px; font-weight: 700; }
+.que-mide .sin-datos-aviso { font-size: 12.5px; background: var(--aviso-fondo); padding: 6px 8px; border-radius: 4px; margin: 6px 0; }
+.que-mide .cobertura { font-size: 12px; color: var(--tinta-2); margin: 0 0 4px; }
+.que-mide .indicadores.compacto li { flex-direction: row; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.que-mide .indicadores.compacto .nombre { font-weight: 400; }
+.que-mide .indicadores.compacto .detalle { color: var(--tinta-2); text-align: right; }
+
+/* Explicación de cada bloque dentro de la ficha */
+.tabla-bloques .ver-detalle {
+  border: none; background: none; padding: 4px 0; font-size: 13px; text-align: left;
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.tabla-bloques .detalle-bloque td { font-size: 12.5px; line-height: 1.4; background: var(--plano); padding: 8px; }
+.error p { margin: 0 0 12px; }
+
+/* Móvil (mismo corte que MOVIL en App.jsx). Al final del fichero para que mande sobre lo anterior. */
+@media (max-width: 800px) {
+  .app { height: auto; min-height: 100%; }
+  .cabecera { flex-wrap: wrap; gap: 10px; }
+  .titulo { flex: 1; min-width: 0; }
+  .ciudades { flex-wrap: nowrap; }
+  .buscador { order: 3; flex: 1 0 100%; max-width: none; }
+  .buscador input { font-size: 16px; min-height: 44px; } /* con menos de 16 px, iOS amplía la página */
+  .buscador-lista li { padding: 12px; }
+  .bloques { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .bloques button { flex-shrink: 0; }
+  .bloques button, .ciudades button, .descarga button { min-height: 44px; }
+  .cuerpo { flex: none; flex-direction: column; }
+  .mapa { flex: none; height: 55vh; min-height: 300px; }
+  .lateral { width: auto; overflow: visible; }
+  .ficha { scroll-margin-top: 8px; }
+  .ficha .cerrar { min-width: 44px; min-height: 44px; }
+  .ficha h2 { margin-right: 48px; }
+  .tabla-bloques .ver-detalle { min-height: 40px; }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "v2",
+  "_nota": "Como v1, pero la dinámica (evolución del alquiler) sale de la nota total y se muestra aparte (decisión del 2026-11-29): que suba el alquiler no indica que se viva mejor. Su 10 % se reparte entre los demás casi en la misma proporción. Si falta un bloque en una zona, su peso se reparte entre los demás y baja la confianza. Dinámica y ocupaciones se calculan pero pesan 0.",
+  "pesos": {
+    "seguridad": 0.33,
+    "ruido": 0.22,
+    "trafico": 0.17,
+    "servicios": 0.17,
+    "entorno": 0.11,
+    "dinamica": 0,
+    "ocupaciones": 0
+  },
+  "seguridad": {
+    "_nota": "Parte oficial: incidentes de la Guardia Urbana por 1.000 hab. (barrio). Las noticias entran como mucho con este peso dentro del bloque y solo con estos meses de recogida.",
+    "noticias_peso": 0.2,
+    "noticias_min_meses": 6
+  },
+  "dinamica": {
+    "_nota": "Si la zona sube o baja (plan): crecimiento del alquiler por m² (Incasòl, contratos reales) entre la media de 'años_media' años que acaban 'separacion_años' antes y la media de los últimos 'años_media' años publicados (hoy 2017-19 frente a 2023-25: compara medias de 3 años y deja fuera el bache de la COVID). Más crecimiento = nota más alta. Un barrio sin 'min_contratos' en alguno de esos años se queda sin dato. Solo Barcelona: Sabadell no tiene alquiler por barrio.",
+    "metrica": "incasol_lloguer_eur_m2",
+    "años_media": 3,
+    "separacion_años": 6,
+    "min_contratos": 30
+  },
+  "ventana_años": 3,
+  "trafico_minimo_sucesos": 5,
+  "referencia_min_dentro": 0.5,
+  "confianza": {
+    "_nota": "Fracción del peso total con dato: >= alta -> alta; >= media -> media; si no, baja. Un hexágono con menos de 'baja_si_dentro' dentro de la ciudad es siempre baja; con menos de 'referencia_min_dentro', baja un nivel.",
+    "alta": 0.75,
+    "media": 0.4,
+    "baja_si_dentro": 0.1,
+    "ruido_cobertura_min_pct": 50
+  }
+}
