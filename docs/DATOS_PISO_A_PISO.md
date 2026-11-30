@@ -127,3 +127,86 @@ Nada de esto se ha enviado ni solicitado.
 - **No consta en el artículo:** el trámite, las condiciones de uso, la persona de
   contacto en la ATC ni si se podía reconocer la misma vivienda en varias ventas. No
   se ha leído el material complementario.
+
+## Respuesta a un autor del estudio de Airbnb (2026-11-30, borrador sin enviar)
+
+Un autor ha contestado y pregunta por la consulta (no se ha indicado cuál). Texto ajustado a lo
+que hay de verdad:
+
+> ¡Sin problema, no es urgente! Te cuento: trabajo en desarrollo de software y estoy creando Value Map, un proyecto para ayudar a quien quiere comprar vivienda a comparar zonas y, si los datos lo permiten, estimar cómo podría cambiar el precio a unos años vista. Está en fase de prototipo y me gustaría que llegara a ser un producto comercial.
+>
+> De momento cubre Barcelona y Sabadell. Tengo precios medios de compraventa (por barrio en Barcelona y de toda la ciudad en Sabadell) y un mapa con datos de servicios y, en Barcelona, también de ruido, tráfico y seguridad. He probado dos modelos de predicción con precios medios, pero no han superado las pruebas con datos pasados, así que todavía no hago predicciones. Además, con medias no puedo comprobar si una estimación acierta con un piso concreto. Para eso necesitaría ventas piso a piso, sin datos personales.
+>
+> Por eso me interesó vuestro estudio sobre Airbnb en Barcelona. Vi que usasteis ventas de la Agència Tributària de Catalunya (2009-2017) y anuncios de Idealista. Sé que vuestras condiciones pueden no servir para un uso comercial, y no te pido los datos, solo orientación:
+>
+> 1. ¿Cómo solicitasteis los datos de la ATC? ¿Fue mediante un convenio o un procedimiento para investigación?
+> 2. ¿Se podía saber, de forma anonimizada, si una misma vivienda se había vendido más de una vez?
+> 3. ¿Sabes si hay alguna vía para un proyecto como el mío, por ejemplo con datos agregados o colaborando con una universidad?
+>
+> Cualquier pista me ayudaría mucho. ¡Muchas gracias por tu tiempo!
+
+### Versión corta, a partir del texto del usuario (2026-11-30, sustituye a la anterior; sin enviar)
+
+> ¡Sin problema! No es urgente. Estoy desarrollando una herramienta para ayudar a quien quiera comprar una vivienda. Todavía es un prototipo, aunque me gustaría que llegara a ser un producto comercial.
+>
+> De momento tengo precios medios de compraventa y un mapa con datos de servicios, ruido, tráfico y criminalidad, aunque estos últimos todavía no los he podido probar en el modelo de predicción. Los modelos que he desarrollado hasta ahora, con precios medios y otros datos, no han superado las pruebas, así que aún no puedo decir que predigan bien. Para comprobar si aciertan con un piso concreto necesitaría ventas "piso a piso", sin datos personales, claro.
+>
+> Vi en vuestro estudio que usasteis ventas de la Agència Tributària de Catalunya y anuncios de Idealista. ¿Qué trámite tuvisteis que hacer para conseguir los datos de ventas? ¿Y se podía saber, de forma anónima, si una misma vivienda se había vendido más de una vez? ¡Muchas gracias!
+
+Los datos del mapa (ruido, servicios, criminalidad...) **no entraron en los modelos probados**:
+no hay datos de suficientes años (ver `PROTOCOLO_PRUEBA.md`). No decir que el modelo se nutre de ellos.
+
+## Qué ha contestado el autor (recibido el 2026-11-30; resumen, sin nombre ni texto literal)
+
+- Los datos de la ATC y de Idealista son **confidenciales**. Firmaron acuerdos de
+  confidencialidad y de **no cesión**: no pueden pasarlos, y no hay que pedírselos.
+- Los pidieron por correo, con una explicación muy detallada y un **uso no comercial**.
+- **ATC, hoy:** según el autor, solo contesta por el formulario de su web o por la web de
+  transparencia de la Generalitat.
+- **Idealista, hoy:** hay que hablar con Idealista Data, que comercializa los datos. El autor
+  **cree** que ya solo da datos agregados (sin confirmar).
+- **No ha contestado** si se podía reconocer la misma vivienda en varias ventas.
+
+**Consecuencia:** su vía no sirve tal cual para un producto comercial. Para el producto, datos
+agregados con permiso comercial por escrito. Los datos piso a piso, solo con una universidad
+y para investigar, salvo permiso expreso. **No presentar el uso como no comercial para
+conseguirlos.** Idealista da precios de **oferta**, no de venta: no sustituye a la ATC.
+
+### Borrador para la ATC (sin enviar; por el formulario o el portal de transparencia)
+
+> **Asunto:** Solicitud de datos agregados de compraventas de vivienda (Barcelona y Sabadell)
+>
+> Buenos días:
+>
+> Estoy desarrollando Value Map, un prototipo **con posible uso comercial** para ayudar a quien compra vivienda a comparar zonas. Solicito datos **agregados y anónimos** del ITP sobre compraventas de vivienda de segunda mano, en Excel o CSV, desde 2009 o el primer año disponible:
+>
+> 1. Por año y barrio de Barcelona y Sabadell (o la zona más pequeña posible): número de ventas y mediana y percentiles 25 y 75 del precio declarado por m².
+> 2. Si se puede identificar la vivienda de forma interna: por ciudad y con 1, 3 y 5 años entre ventas, número de viviendas vendidas más de una vez y mediana y percentiles 25 y 75 de la variación del precio.
+> 3. Lista de campos disponibles y criterios usados (por ejemplo, con las ventas parciales).
+>
+> No solicito datos personales ni de operaciones individuales. Si algún grupo es demasiado pequeño, se puede agrupar u omitir. Si no es posible prepararlo todo, agradecería la parte disponible; por ejemplo, **solo Sabadell por barrio y los últimos cinco años**.
+>
+> ¿Se pueden reutilizar estos datos en un producto comercial y para desarrollar y probar un modelo estadístico? ¿Con qué condiciones y cómo hay que citar la fuente? ¿Sigue vigente la Instrucció 1/2019 para este tipo de solicitudes?
+>
+> Muchas gracias.
+>
+> [Nombre y apellidos]
+> [Documento de identidad y contacto, si el formulario los pide]
+
+### Borrador para Idealista Data (sin enviar)
+
+> **Asunto:** Consulta sobre datos de vivienda para un producto comercial
+>
+> Buenos días:
+>
+> Estoy desarrollando Value Map, un prototipo con posible uso comercial para comparar zonas al comprar vivienda en Barcelona y Sabadell. Me gustaría saber:
+>
+> 1. ¿Qué datos históricos ofrecéis, desde qué año y con qué detalle (barrio, zona o vivienda anónima)?
+> 2. ¿Los precios son de oferta o de venta? ¿Cómo tratáis los anuncios repetidos?
+> 3. ¿La licencia permite desarrollar y probar un modelo estadístico, usarlo en un producto comercial y mostrar sus resultados? ¿Qué ocurre cuando termina el contrato?
+> 4. ¿Qué precio tiene y hay alguna muestra u opción para prototipos?
+>
+> Muchas gracias.
+>
+> [Nombre y apellidos]
+> [Contacto]

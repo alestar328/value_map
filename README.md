@@ -497,9 +497,15 @@ npm test           # tests de la API y del PDF (node --test)
 |---|---|---|
 | `GET /api/score?lat=&lon=` o `?direccion=` | sí | JSON: nota total y confianza, cada bloque (peso, nota, confianza), barrio, contexto municipal, avisos y atribuciones |
 | `GET /api/ficha?lat=&lon=` o `?direccion=` | sí | PDF A4 con la marca de la agencia |
-| `GET /api/buscar?q=` | no | Direcciones de Barcelona y Sabadell (solo coordenadas, sin notas) |
-| `GET /api/catastro?lat=&lon=`, `?finca=` o `?inmueble=` | no | Edificios cercanos, viviendas de un edificio y datos de una vivienda (Catastro) |
+| `POST /api/buscar` `{ q }` | no | Direcciones de Barcelona y Sabadell (solo coordenadas, sin notas) |
+| `POST /api/catastro` `{ lat, lon }`, `{ finca }` o `{ inmueble }` | no | Edificios cercanos, viviendas de un edificio y datos de una vivienda (Catastro) |
 
+- **Direcciones fuera de la URL (2026-11-30):** la web llama a la API por POST con JSON, para
+  que las direcciones y las referencias no queden en los registros de URL. `buscar` y
+  `catastro` solo aceptan POST. `score` y `ficha` aceptan POST y GET, pero con GET los datos
+  van en la URL. Las llamadas de la API al ICGC y al Catastro sí los llevan en la suya.
+- **Portada (`#inicio`):** `web/src/Inicio.jsx`. La dirección buscada pasa al mapa en
+  memoria, no en la URL. Cómo publicar la web: `docs/VERCEL.md`.
 - **Modo demo (2026-11-29): la clave es opcional.** Sin clave, o con una que no existe, se
   usa la marca "Value Map". Con `VALUE_MAP_PEDIR_CLAVE=1` se vuelve a exigir: en la tabla,
   "sí" se refiere a ese caso. Decidirlo con el usuario antes de publicar.
@@ -540,9 +546,9 @@ npm test           # tests de la API y del PDF (node --test)
   (`MARCA`). No usa la tesis ni las notas de zona. Sin precio actual del barrio (Sabadell
   y 8 barrios de Barcelona), muestra solo la media de la ciudad y lo avisa.
 - **En local**, un plugin de Vite (`vite.config.js`) sirve `web/api/*.js` igual
-  que Vercel. Cada módulo exporta `GET(request) → Response`.
+  que Vercel. Cada módulo exporta `GET` o `POST` `(request) → Response`.
 - **Pendiente:** probarlo desplegado en Vercel (el formato de funciones
-  `GET(request)` y `includeFiles` aún no se han probado allí), limitar
+  `GET`/`POST(request)` y `includeFiles` aún no se han probado allí), limitar
   peticiones por clave y registrar el uso por agencia (métrica del plan: fichas
   por agencia y semana).
 

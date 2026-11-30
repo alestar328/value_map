@@ -6,7 +6,6 @@ import {
 import { cargarPrecios } from "./cargar.js";
 import { editar, quitarDireccion, rellenar, ubicar } from "./catastro.js";
 import DireccionPiso from "./DireccionPiso.jsx";
-import "./comparador.css";
 
 const PISOS = ["A", "B"];
 const años = (n) => `${n} ${n === 1 ? "año" : "años"}`;
@@ -83,7 +82,7 @@ function Formulario({ datos }) {
   return (
     <div className="comp">
       <p className="comp-aviso" role="note">
-        <strong>Demo.</strong> Los precios y las notas de las zonas son reales. El valor del piso y el índice son
+        <strong>Demo.</strong> Los precios y las notas de las zonas son reales. La estimación del precio y el índice son
         orientativos. <strong>Todavía no hay una predicción validada.</strong>
       </p>
 

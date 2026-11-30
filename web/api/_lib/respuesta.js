@@ -19,8 +19,26 @@ export class ErrorApi extends Error {
   }
 }
 
+const MAX_CUERPO = 2000;
+
 /**
- * Resuelve una petición ?lat=&lon= o ?direccion=. En modo demo no hace falta clave; si
+ * Parámetros de la petición. La web los envía por POST (JSON) para que las direcciones y
+ * las referencias no queden en la URL ni, por tanto, en los registros de URL del servidor.
+ */
+export async function parametros(request) {
+  if (request.method !== "POST") return new URL(request.url).searchParams;
+  const texto = await request.text();
+  let d = null;
+  try {
+    if (texto.length <= MAX_CUERPO) d = JSON.parse(texto);
+  } catch { /* se responde 400 */ }
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new ErrorApi(400, "Petición no válida.");
+  const validos = Object.entries(d).filter(([, v]) => ["string", "number"].includes(typeof v));
+  return new URLSearchParams(validos.map(([k, v]) => [k, String(v)]));
+}
+
+/**
+ * Resuelve una petición con lat y lon o con direccion (POST, o GET en la URL). En modo demo no hace falta clave; si
  * llega una válida, se usan la marca y los pesos de esa agencia.
  * Devuelve { agencia, marca, punto, direccion, zona, nota, meta }.
  */
@@ -29,7 +47,7 @@ export async function resolver(request, { datos = cargar(), env = process.env, f
   if (!agencia) throw new ErrorApi(401, "Falta la clave de acceso o no es válida (encabezado x-api-key).");
   const marca = datos.agencias[agencia] ?? { nombre: agencia };
 
-  const q = new URL(request.url).searchParams;
+  const q = await parametros(request);
   let lat = q.get("lat");
   let lon = q.get("lon");
   let direccion = q.get("direccion")?.trim() || null;

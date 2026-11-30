@@ -1,4 +1,4 @@
-// GET /api/ficha?lat=&lon=   o   /api/ficha?direccion=
+// POST /api/ficha { lat, lon } o { direccion } (la web). También GET, con los datos en la URL.
 // Encabezado x-api-key: opcional en modo demo. Devuelve el PDF de la ficha con la marca de la agencia.
 import { cargar } from "./_lib/datos.js";
 import { fichaPdf } from "./_lib/ficha_pdf.js";
@@ -21,3 +21,5 @@ export async function GET(request) {
     return respuestaError(e);
   }
 }
+
+export const POST = GET;

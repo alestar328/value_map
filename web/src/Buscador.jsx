@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { pedir } from "./cargar.js";
 
 /** Buscador de direcciones (Barcelona y Sabadell) con el geocodificador del ICGC vía /api/buscar. */
 export function Buscador({
@@ -24,7 +25,7 @@ export function Buscador({
     const t = setTimeout(async () => {
       setEstado("buscando");
       try {
-        const r = await fetch(`api/buscar?q=${encodeURIComponent(q)}`);
+        const r = await pedir("buscar", { q });
         const d = await r.json();
         if (id !== peticion.current) return;
         if (!r.ok) throw new Error(d.error);
@@ -99,10 +100,10 @@ export function DescargaFicha({ sel }) {
 
   const descargar = async () => {
     setEstado("generando");
-    const qs = new URLSearchParams({ lat: sel.punto.lat, lon: sel.punto.lon });
-    if (sel.direccion) qs.set("direccion", sel.direccion);
+    const datos = { lat: sel.punto.lat, lon: sel.punto.lon };
+    if (sel.direccion) datos.direccion = sel.direccion;
     try {
-      const r = await fetch(`api/ficha?${qs}`);
+      const r = await pedir("ficha", datos);
       if (!r.ok) {
         const d = await r.json().catch(() => ({}));
         setEstado(d.error ?? `Error ${r.status}`);

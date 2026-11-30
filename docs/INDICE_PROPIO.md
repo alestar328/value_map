@@ -36,7 +36,16 @@ un momento. Eso no demuestra que un barrio vaya a **subir** más. Por eso separa
 - Es distinto de la nota total del mapa, que sigue con los pesos v1.
 - **No se ha comprobado que anticipe las subidas de precio.**
 
-## 2. Valor orientativo de hoy
+## 2. Estimación según la media (no es el valor real del piso)
+
+**El precio principal es el que piden.** La estimación va aparte y solo sirve para
+compararlo. Antes se llamaba "Valor orientativo hoy" y parecía el precio actual del piso
+(corregido el 2026-11-30).
+
+**Si un precio es más de 1,5 veces el otro** (`DIFERENCIA_MAXIMA`, criterio nuestro, no
+estadístico), la página pide revisar los datos, dice que no es señal de ganga ni, por sí
+solo, de precio caro, y no muestra la proyección en euros. Ejemplo: Sabadell, 185 m² y
+150.000 €; la estimación es de 440.000 €, con la media de toda la ciudad.
 
 `m² × precio medio del barrio × ajustes`
 
@@ -58,7 +67,8 @@ un momento. Eso no demuestra que un barrio vaya a **subir** más. Por eso separa
   (mediana) y el mejor. Hacen falta 5 periodos. Los de 3 y 5 años se solapan.
 - "Subió más casi siempre" = en el 80 % o más de los mismos periodos. Describe el pasado.
 - Es el precio medio de lo vendido cada año. También cambia si cambia el tipo de pisos.
-- "Si se repitiera lo ocurrido" aplica esos cambios al valor central. **Es un ejercicio,
+- La proyección aplica esos cambios al **precio que piden**, no a la estimación: si partiera
+  de ella, sumaría la diferencia entre las dos como si fuera una ganancia. **Es un ejercicio,
   no una previsión.** El modelo de T13 no superó la prueba a 1 y 3 años, y a 5 años no
   hay evidencia suficiente.
 - La serie empieza después de la gran caída. La página lo avisa con el dato de

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { GET } from "../api/catastro.js";
+import * as apiCatastro from "../api/catastro.js";
 import { edificiosCerca, finca, inmueble } from "../api/_lib/catastro.js";
 import {
   barrioEn, coincide, edadDe, editar, nombreVivienda, ordenar, plantaDe, quitarDireccion, rellenar, ubicar,
@@ -81,7 +81,10 @@ test("si el Catastro falla, se explica qué hacer; y se validan los parámetros"
   t.mock.method(console, "error", () => {});
   await assert.rejects(inmueble("x", { fetchFn: falso({}) }), { status: 502, message: /a mano/ });
   await assert.rejects(inmueble("x", { fetchFn: async () => { throw new Error("timeout"); } }), { status: 502 });
-  const estado = async (q) => (await GET(new Request(`http://localhost/api/catastro?${q}`))).status;
+  const estado = async (q) => (await apiCatastro.POST(new Request("http://localhost/api/catastro", {
+    method: "POST", body: JSON.stringify(Object.fromEntries(new URLSearchParams(q))),
+  }))).status;
+  assert.equal(apiCatastro.GET, undefined); // nada en la URL
   assert.equal(await estado(""), 400);
   assert.equal(await estado("finca=../../x"), 400);
   assert.equal(await estado("inmueble=123"), 400);

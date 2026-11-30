@@ -29,7 +29,7 @@ function filtroBaja(bloque) {
   return ["==", ["get", `c_${bloque}`], "baja"];
 }
 
-export default function App() {
+export default function App({ destino = null, onDestino }) {
   const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
   const [ciudad, setCiudad] = useState("bcn");
@@ -66,17 +66,6 @@ export default function App() {
     }
   }, [seleccion]);
 
-  if (error) {
-    return (
-      <div className="error" role="alert">
-        <p>No hemos podido cargar el mapa. Comprueba tu conexión e inténtalo de nuevo.</p>
-        <button className="activo" onClick={() => { setError(null); setIntento((n) => n + 1); }}>Reintentar</button>
-      </div>
-    );
-  }
-  if (!meta) return <div className="cargando" role="status">Cargando el mapa…</div>;
-
-  const disponibles = meta.bloques[ciudad] ?? [];
   const cambiarCiudad = (c) => {
     setCiudad(c);
     if (!(meta.bloques[c] ?? []).includes(bloque)) {
@@ -118,11 +107,31 @@ export default function App() {
       : { tipo: "fuera", direccion: d.etiqueta });
   };
 
+  // Dirección buscada en la portada: se abre una vez, cuando ya hay datos.
+  useEffect(() => {
+    if (!meta || !destino) return;
+    irADireccion(destino);
+    onDestino?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [meta, destino]);
+
+  if (error) {
+    return (
+      <div className="error" role="alert">
+        <p>No hemos podido cargar el mapa. Comprueba tu conexión e inténtalo de nuevo.</p>
+        <button className="activo" onClick={() => { setError(null); setIntento((n) => n + 1); }}>Reintentar</button>
+      </div>
+    );
+  }
+  if (!meta) return <div className="cargando" role="status">Cargando el mapa…</div>;
+
+  const disponibles = meta.bloques[ciudad] ?? [];
+
   return (
     <div className="app">
       <header className="cabecera">
         <div className="titulo">
-          <h1>Value Map</h1>
+          <h1>Mapa de zonas</h1>
           <span className="periodo">Calidad urbana · {formatoMes(meta.periodo)}</span>
         </div>
         <Buscador key={reinicio} onElegir={irADireccion} />
@@ -167,7 +176,7 @@ export default function App() {
         </div>
       )}
 
-      <main className="cuerpo">
+      <div className="cuerpo">
         <Mapa meta={meta} vista={vista} bloque={bloque} seleccion={seleccion}
           onSeleccion={(sel) => { turno.current += 1; setSeleccion(sel); if (sel) setLeyendaAbierta(false); }} />
         <aside className="lateral" ref={lateral}>
@@ -201,7 +210,7 @@ export default function App() {
           )}
           {!seleccion && <Ayuda ciudad={ciudad} />}
         </aside>
-      </main>
+      </div>
     </div>
   );
 }
@@ -382,7 +391,7 @@ function Ayuda({ ciudad }) {
         de {CIUDADES[ciudad].nombre}, pero un 70 no quiere decir que supere al 70 % de las zonas. No sirve
         para comparar Barcelona con Sabadell.
       </p>
-      <p>De lejos se ven los barrios; acércate para ver los hexágonos (unos 175 m de lado).</p>
+      <p>De lejos se ven los barrios; acércate para ver los hexágonos (unos 350 m de ancho).</p>
       <p>Pulsa una zona para ver su ficha.</p>
     </section>
   );

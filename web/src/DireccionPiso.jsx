@@ -1,11 +1,11 @@
 import { latLngToCell } from "h3-js";
 import { useEffect, useRef, useState } from "react";
 import { Buscador } from "./Buscador.jsx";
-import { cargarHexagonos } from "./cargar.js";
+import { cargarHexagonos, pedir } from "./cargar.js";
 import { barrioEn, nombreVivienda, ordenar } from "./catastro.js";
 
 async function catastro(params) {
-  const r = await fetch(`api/catastro?${new URLSearchParams(params)}`);
+  const r = await pedir("catastro", params);
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error ?? "No hemos podido consultar el Catastro. Rellena los datos a mano.");
   return d;

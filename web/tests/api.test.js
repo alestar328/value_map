@@ -8,7 +8,8 @@ import { agenciaDe, claveDe } from "../api/_lib/claves.js";
 import { cargar, totalConPesos, zonaEn } from "../api/_lib/datos.js";
 import { limpiar, fichaPdf } from "../api/_lib/ficha_pdf.js";
 import { geocodificar } from "../api/_lib/geocodificar.js";
-import { cuerpoScore, resolver } from "../api/_lib/respuesta.js";
+import * as apiBuscar from "../api/buscar.js";
+import { cuerpoScore, parametros, resolver } from "../api/_lib/respuesta.js";
 
 const DATOS = cargar(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "datos"));
 const ENV = { VALUE_MAP_CLAVES: JSON.stringify({ "clave-buena": "demo", "clave-familias": "demo_familias" }) };
@@ -170,4 +171,17 @@ test("los textos no presentan la nota como percentil (es una media)", async () =
   }
   const r = await resolver(peticion(PG50), { datos: DATOS, env: ENV });
   assert.match(cuerpoScore(r).escala, /no un percentil/);
+});
+
+test("POST: los datos van en el cuerpo, y un cuerpo no válido o muy largo da 400", async () => {
+  const post = (body) => new Request("http://localhost/api/ficha", { method: "POST", body });
+  const r = await resolver(post(JSON.stringify(PG50)), { datos: DATOS, env: {} });
+  assert.equal(r.zona.ciudad, "bcn");
+  for (const mal of ["", "{", "null", "[]", JSON.stringify({ q: "x".repeat(3000) })]) {
+    await assert.rejects(parametros(post(mal)), { status: 400 });
+  }
+  assert.equal((await parametros(post('{"q":"a","x":{}}'))).toString(), "q=a");
+  assert.equal(apiBuscar.GET, undefined);
+  assert.equal((await apiBuscar.POST(post("{"))).status, 400);
+  assert.equal((await apiBuscar.POST(post(JSON.stringify({ q: "x".repeat(201) })))).status, 400);
 });

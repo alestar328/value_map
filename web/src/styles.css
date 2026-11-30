@@ -1,9 +1,10 @@
 :root {
   --superficie: #ffffff;
-  --plano: #f9f9f9;
-  --tinta: #191919;
-  --tinta-2: #666666;
-  --linea: #e7e7e7;
+  --plano: #f5f8fb;
+  --tinta: #14202e;
+  --tinta-2: #566272;
+  --linea: #dfe6ee;
+  --sombra: 0 12px 32px rgba(18, 54, 107, 0.12);
   --acento: #1757ac;
   --aviso-fondo: #fff4dc;
   --aviso-borde: #fbb315;
@@ -28,11 +29,11 @@ html, body, #root { margin: 0; height: 100%; }
 .bloques { padding: 8px 16px; background: var(--superficie); border-bottom: 1px solid var(--linea); }
 
 button {
-  font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px;
+  font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 10px;
   border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); cursor: pointer;
 }
 button:hover:not(:disabled) { border-color: var(--tinta-2); }
-button.activo { background: var(--tinta); color: #ffffff; border-color: var(--tinta); }
+button.activo { background: var(--acento); color: #ffffff; border-color: var(--acento); }
 button:disabled { color: #b0b0b0; cursor: not-allowed; }
 button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
@@ -42,12 +43,12 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 }
 
 .cuerpo { flex: 1; display: flex; min-height: 0; padding: 8px 16px 16px; gap: 12px; }
-.mapa { flex: 1; min-width: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--linea); }
+.mapa { flex: 1; min-width: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--linea); }
 .lateral {
   width: 340px; flex-shrink: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
 }
 .lateral > section {
-  background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px;
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px;
 }
 
 .leyenda .escala { display: flex; gap: 2px; }
@@ -136,7 +137,7 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .bloques button.sin-datos { color: #9c9c9c; border-style: dashed; }
 .bloques button.sin-datos.activo { color: #ffffff; }
 .bloques button.consultado { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
-.que-mide { background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 14px; }
+.que-mide { background: var(--superficie); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 14px; }
 .que-mide summary { cursor: pointer; font-size: 14px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .que-mide summary .peso { margin-left: auto; font-size: 12px; color: var(--tinta-2); }
 .que-mide .resumen { font-size: 13px; margin: 8px 0; line-height: 1.4; }
@@ -166,6 +167,7 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 /* Móvil (mismo corte que MOVIL en App.jsx). Al final del fichero para que mande sobre lo anterior. */
 @media (max-width: 800px) {
   .app { height: auto; min-height: 100%; }
+  .titulo h1 { font-size: 17px; }
   .cabecera { flex-wrap: wrap; gap: 10px; }
   .titulo { flex: 1; min-width: 0; }
   .ciudades { flex-wrap: nowrap; }

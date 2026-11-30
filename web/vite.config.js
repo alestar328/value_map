@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 // En Vercel, web/api/*.js son funciones del servidor. En local (`npm run dev`) este
 // plugin las sirve igual, sin necesitar la CLI de Vercel. Cada módulo exporta
-// GET(request: Request) → Response (estándar web).
+// GET o POST (request: Request) → Response (estándar web).
 function apiLocal() {
   return {
     name: "api-local",
@@ -21,7 +21,10 @@ function apiLocal() {
           }
           const headers = new Headers();
           for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers.set(k, v);
-          const r = await handler(new Request(url, { method: req.method, headers }));
+          const trozos = [];
+          for await (const t of req) trozos.push(t);
+          const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(trozos);
+          const r = await handler(new Request(url, { method: req.method, headers, body }));
           res.statusCode = r.status;
           r.headers.forEach((v, k) => res.setHeader(k, v));
           res.end(Buffer.from(await r.arrayBuffer()));

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { cargarPrecios } from "./cargar.js";
 import { CIUDADES, euros, pct } from "./comparador.js";
 import { AVISOS, MARCA, datosInforme, fraseCiudad, mesAño } from "./informe.js";
-import "./comparador.css";
 
 /** Informe de precios de un barrio con la marca de la inmobiliaria. */
 export default function Informe() {
