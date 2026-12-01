@@ -1,0 +1,235 @@
+{
+ "aviso": "Contiene información de idealista18, disponible bajo la Open Database License (ODbL). Precios pedidos en 2018, no ventas. La evolución es exploratoria: no valida la fórmula.",
+ "pisos": {
+  "recuentos": {
+   "registros": 61486,
+   "pisos": 46729,
+   "tras_no_obra_nueva": 60733,
+   "tras_limites": 60671,
+   "tras_barrio": 60532,
+   "aprender": 29601,
+   "prueba": 16239,
+   "barrios": 65
+  },
+  "medidas": {
+   "A": {
+    "error_medio": 18.36,
+    "error_mediano": 13.75,
+    "hasta_10": 37.57,
+    "hasta_20": 67.05,
+    "sesgo": 1.29
+   },
+   "B": {
+    "error_medio": 16.39,
+    "error_mediano": 12.69,
+    "hasta_10": 40.83,
+    "hasta_20": 70.89,
+    "sesgo": -1.54,
+    "cobertura": 63.67
+   },
+   "C": {
+    "error_medio": 17.29,
+    "error_mediano": 12.95,
+    "hasta_10": 40.09,
+    "hasta_20": 69.91,
+    "sesgo": 2.81,
+    "cobertura": 63.58
+   },
+   "D": {
+    "error_medio": 15.95,
+    "error_mediano": 12.22,
+    "hasta_10": 42.2,
+    "hasta_20": 72.21,
+    "sesgo": -1.12,
+    "cobertura": 80.92
+   },
+   "E": {
+    "error_medio": 15.94,
+    "error_mediano": 12.24,
+    "hasta_10": 42.09,
+    "hasta_20": 72.17,
+    "sesgo": -1.14,
+    "cobertura": 80.89
+   }
+  },
+  "D_menos_C_ic95_puntos": [
+   -1.68,
+   -1.03
+  ],
+  "barrios_comparados": 64,
+  "D_gana_a_C_en_barrios_pct": 87.5,
+  "criterios_D": {
+   "error_5pct_menor": false,
+   "intervalo_bajo_0": true,
+   "gana_2_de_3_barrios": true,
+   "cobertura_75_85": true,
+   "cumple_todo": false
+  },
+  "zona": {
+   "E_menos_D_ic95_puntos": [
+    -0.03,
+    0.01
+   ],
+   "aporta": false
+  },
+  "comparador_con_registradores_2018": {
+   "pisos": 15973,
+   "error_medio": 18.51,
+   "error_mediano": 14.0,
+   "hasta_10": 37.32,
+   "hasta_20": 66.03,
+   "sesgo": 1.13,
+   "cobertura": 59.38
+  },
+  "rango_comparador": {
+   "rango_D_log": [
+    -0.2426,
+    0.2531
+   ],
+   "cobertura_rango_D_con_C": 79.32,
+   "rango_C_log": [
+    -0.2952,
+    0.2132
+   ],
+   "cobertura_rango_C_con_C": 80.93,
+   "elegido": "D",
+   "cobertura_elegido_con_registradores_2018": 75.48
+  }
+ },
+ "evolucion": {
+  "1_años": {
+   "error_medio": {
+    "sin_cambio": 8.95,
+    "ciudad": 8.61,
+    "value_map": 8.42
+   },
+   "gana_al_mejor_sencillo_en_años_pct": 55.6,
+   "prometedora": false,
+   "por_año": {
+    "2016": {
+     "barrios": 59,
+     "errores": [
+      16.54,
+      11.43,
+      13.83
+     ]
+    },
+    "2017": {
+     "barrios": 59,
+     "errores": [
+      10.95,
+      8.0,
+      7.35
+     ]
+    },
+    "2018": {
+     "barrios": 61,
+     "errores": [
+      6.48,
+      9.47,
+      6.76
+     ]
+    },
+    "2019": {
+     "barrios": 61,
+     "errores": [
+      7.05,
+      10.93,
+      7.73
+     ]
+    },
+    "2020": {
+     "barrios": 60,
+     "errores": [
+      8.3,
+      9.51,
+      10.0
+     ]
+    },
+    "2021": {
+     "barrios": 60,
+     "errores": [
+      7.18,
+      6.8,
+      6.45
+     ]
+    },
+    "2022": {
+     "barrios": 61,
+     "errores": [
+      7.5,
+      7.51,
+      6.2
+     ]
+    },
+    "2023": {
+     "barrios": 63,
+     "errores": [
+      7.24,
+      6.42,
+      6.9
+     ]
+    },
+    "2024": {
+     "barrios": 62,
+     "errores": [
+      9.28,
+      7.45,
+      10.54
+     ]
+    }
+   }
+  },
+  "3_años": {
+   "error_medio": {
+    "sin_cambio": 11.22,
+    "ciudad": 19.14,
+    "value_map": 12.24
+   },
+   "gana_al_mejor_sencillo_en_años_pct": 40.0,
+   "prometedora": false,
+   "por_año": {
+    "2018": {
+     "barrios": 61,
+     "errores": [
+      11.89,
+      36.36,
+      17.0
+     ]
+    },
+    "2019": {
+     "barrios": 61,
+     "errores": [
+      9.7,
+      28.18,
+      14.32
+     ]
+    },
+    "2020": {
+     "barrios": 61,
+     "errores": [
+      6.91,
+      9.28,
+      8.71
+     ]
+    },
+    "2021": {
+     "barrios": 60,
+     "errores": [
+      11.55,
+      9.43,
+      8.69
+     ]
+    },
+    "2022": {
+     "barrios": 61,
+     "errores": [
+      16.07,
+      12.47,
+      12.49
+     ]
+    }
+   }
+  }
+ }
+}

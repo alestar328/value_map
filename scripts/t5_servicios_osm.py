@@ -130,7 +130,7 @@ def pois_por_categoria(elements: list[dict]) -> dict[str, np.ndarray]:
 
 @dataclass
 class Red:
-    xy: np.ndarray  # coordenadas en metros (EPSG:25831), una fila por nodo
+    xy: np.ndarray  # coordenadas en metros, una fila por nodo
     rows: np.ndarray  # aristas (índices de nodo)
     cols: np.ndarray
     w: np.ndarray  # longitud de cada arista en metros
@@ -138,12 +138,12 @@ class Red:
     tree_idx: np.ndarray  # índice de nodo de cada punto del árbol
 
 
-def to_m(lonlat: np.ndarray) -> np.ndarray:
-    x, y = _TO_M.transform(lonlat[:, 0], lonlat[:, 1])
+def to_m(lonlat: np.ndarray, proj: Transformer = _TO_M) -> np.ndarray:
+    x, y = proj.transform(lonlat[:, 0], lonlat[:, 1])
     return np.column_stack([x, y])
 
 
-def build_red(elements: list[dict]) -> Red:
+def build_red(elements: list[dict], proj: Transformer = _TO_M) -> Red:
     ids, coords = [], []
     ways = []
     for e in elements:
@@ -153,7 +153,7 @@ def build_red(elements: list[dict]) -> Red:
         elif e["type"] == "way":
             ways.append(e["nodes"])
     index = {nid: i for i, nid in enumerate(ids)}
-    xy = to_m(np.array(coords, dtype=float))
+    xy = to_m(np.array(coords, dtype=float), proj)
     a, b = [], []
     for nodes in ways:
         idx = [index[n] for n in nodes if n in index]

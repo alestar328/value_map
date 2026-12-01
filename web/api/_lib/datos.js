@@ -1,5 +1,6 @@
 // Datos privados de la API (T10): web/datos/<AAAA-MM>/zonas.json, escritos por
-// scripts/t9_exportar.py. No están en public/: solo los leen estas funciones.
+// scripts/t9_exportar.py, y web/datos/lima/<AAAA-MM>/zonas.json (scripts/t18_lima.py).
+// No están en public/: solo los leen estas funciones.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,21 +21,23 @@ function carpetaDatos() {
   return ok;
 }
 
+const LIMA = "lima";
 let cache = null;
 
 // Huella de los ficheros: si el export mensual (o agencias.json) cambia, se recargan
 // sin reiniciar el servidor local. En Vercel cada despliegue empieza de cero.
 function huella(base) {
-  return ["actual.json", "agencias.json"]
-    .map((f) => path.join(base, f))
-    .concat((() => {
+  return [base, path.join(base, LIMA)]
+    .flatMap((carpeta) => {
+      const actual = path.join(carpeta, "actual.json");
       try {
-        const { periodo } = JSON.parse(fs.readFileSync(path.join(base, "actual.json"), "utf8"));
-        return [path.join(base, periodo, "zonas.json")];
+        const { periodo } = JSON.parse(fs.readFileSync(actual, "utf8"));
+        return [actual, path.join(carpeta, periodo, "zonas.json")];
       } catch {
-        return [];
+        return [actual];
       }
-    })())
+    })
+    .concat(path.join(base, "agencias.json"))
     .map((f) => (fs.existsSync(f) ? `${f}:${fs.statSync(f).mtimeMs}` : f))
     .join("|");
 }
@@ -49,7 +52,15 @@ export function cargar(dir) {
   const zonas = leer(path.join(periodo, "zonas.json"));
   let agencias = {};
   if (fs.existsSync(path.join(base, "agencias.json"))) agencias = leer("agencias.json");
-  const datos = { base, periodo, ...zonas, agencias, huella: h };
+  const datos = { base, periodo, ...zonas, agencias, huella: h, otras: {} };
+  if (fs.existsSync(path.join(base, LIMA, "actual.json"))) {
+    const lima = leer(path.join(LIMA, "actual.json"));
+    const z = leer(path.join(LIMA, lima.periodo, "zonas.json"));
+    // Los id no chocan: los hexágonos son únicos y los distritos usan su ubigeo (150101…).
+    datos.hex = { ...datos.hex, ...z.hex };
+    datos.barrios = { ...datos.barrios, ...z.barrios };
+    datos.otras.lim = { periodo: lima.periodo, meta: z.meta };
+  }
   if (!dir) cache = datos;
   return datos;
 }

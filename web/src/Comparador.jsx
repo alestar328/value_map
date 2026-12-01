@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ACIERTO_SUBIDA_PASADA, CIUDADES, FACTORES, OPCIONES, PESOS_IGUALES, PESO_MAX, PLAZOS,
+  ACIERTO_SUBIDA_PASADA, CIUDADES, FACTORES, OPCIONES, PESOS_IGUALES, PESO_MAX, PLAZOS, RANGO,
   compararEvolucion, euros, evolucion, indice, miles, pct, preciosDe, siSeRepitiera, validar, valorHoy,
 } from "./comparador.js";
 import { cargarPrecios } from "./cargar.js";
@@ -434,7 +434,7 @@ function Detalle({ id, lugar, v, e, plazo }) {
           <p className="comp-pista">
             Sirve para comparar el precio que piden. No es el valor real del piso ni lo que te darían al venderlo.{" "}
             {v.rango
-              ? `Centro del rango: ${miles(v.central)}. Rango aproximado del 80 %, según una tesis con tasaciones de 1998-2001; no se ha comprobado con ventas actuales.`
+              ? `Estimación: ${miles(v.central)}. Rango orientativo: en una prueba con ${RANGO.anuncios.toLocaleString("es-ES")} anuncios de Barcelona de 2018, incluyó el precio pedido el ${RANGO.acierto} % de las veces. No se ha comprobado con ventas ni con precios actuales.`
               : "Sin rango: en Sabadell solo hay una media de toda la ciudad, así que no distingue entre barrios."}
           </p>
           <dl>
@@ -528,6 +528,14 @@ function Metodo({ precios, periodo, haySabadell }) {
             target="_blank" rel="noreferrer">tesis de la Universitat de Barcelona</a>, con 9.297 tasaciones de
           Barcelona de 1998-2001. Son antiguas: sirven de orientación.
           {haySabadell && " En Sabadell son aún menos fiables, porque el estudio es solo de Barcelona."}
+        </li>
+        <li>
+          <strong>Rango de la estimación (solo Barcelona):</strong> sale de los errores de una prueba con anuncios de 2018.
+          Son precios pedidos, algo modificados por los autores de los datos, no ventas. Contiene información de{" "}
+          <a href="https://github.com/paezha/idealista18" target="_blank" rel="noreferrer">idealista18</a>, disponible
+          bajo la{" "}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
+            Open Database License (ODbL)</a>.
         </li>
         <li>
           <strong>Índice:</strong> los pesos empiezan iguales y los puedes cambiar, como en la{" "}

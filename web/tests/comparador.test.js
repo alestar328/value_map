@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
-  ACIERTO_SUBIDA_PASADA, FACTORES, OPCIONES, PESOS_IGUALES, TESIS, ajustes, cambios, compararEvolucion,
+  ACIERTO_SUBIDA_PASADA, FACTORES, OPCIONES, PESOS_IGUALES, RANGO, TESIS, ajustes, cambios, compararEvolucion,
   euros, evolucion, indice, miles, notasDe, pct, validar, siSeRepitiera, valorHoy,
 } from "../src/comparador.js";
+
+const T17 = JSON.parse(readFileSync(new URL("../../docs/resultados_piso.json", import.meta.url))).pisos;
 
 const leer = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const cerca = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} ≠ ${b}`);
@@ -44,7 +46,7 @@ test("los coeficientes coinciden con la tabla 1.5 (modelo 4) de la tesis", () =>
   assert.deepEqual(coef("planta"), { baja: 0, primera: 0.033, segunda: 0.039, alta: 0.047, atico: 0.057 });
   assert.deepEqual(coef("estado"), { muy_malo: 0, malo: 0.091, normal: 0.169, bueno: 0.233, muy_bueno: 0.27 });
   assert.deepEqual(coef("edad"), { 50: 0, 31: 0.023, 21: 0.063, 11: 0.082, 6: 0.11, 1: 0.147, nuevo: 0.253 });
-  assert.deepEqual(TESIS, { superficie: -5.024, sigma: 0.136, aticoConAscensor: 0.032 });
+  assert.deepEqual(TESIS, { superficie: -5.024, aticoConAscensor: 0.032 });
   for (const { valores } of Object.values(OPCIONES)) cerca(valores.reduce((s, v) => s + v.peso, 0), 1, 0.01);
 });
 
@@ -65,7 +67,13 @@ test("valorHoy: precio real del barrio; null sin ventas; Sabadell, sin rango", (
   const v = valorHoy(piso(1), PRECIOS);
   cerca(v.central, 280000, 1e-6);
   cerca(v.precioVsCentral, (300 / 280 - 1) * 100, 1e-6);
-  cerca(Math.log(v.rango[1] / v.central), 1.2816 * 0.136);
+  // El rango es el elegido en T17, y su acierto no se redondea al alza.
+  const { rango_D_log: log, elegido, cobertura_elegido_con_registradores_2018: cobertura } = T17.rango_comparador;
+  assert.equal(elegido, "D");
+  cerca(Math.log(v.rango[0] / v.central), log[0]);
+  cerca(Math.log(v.rango[1] / v.central), log[1]);
+  assert.equal(RANGO.acierto, Math.floor(cobertura));
+  assert.equal(RANGO.anuncios, T17.comparador_con_registradores_2018.pisos);
   assert.equal(valorHoy(piso(3), PRECIOS), null);
   assert.equal(valorHoy(piso(99), PRECIOS), null);
   const s = valorHoy(piso(8, "sbd"), PRECIOS);

@@ -1,7 +1,7 @@
 // Lógica común de /api/score y /api/ficha: valida, autentica, geocodifica y busca la zona.
 import { agenciaDe, claveDe, pideClave } from "./claves.js";
 import { cargar, totalConPesos, zonaEn } from "./datos.js";
-import { geocodificar } from "./geocodificar.js";
+import { buscarDireccion } from "./geocodificar.js";
 
 export const PESOS_BASE = { seguridad: 0.3, ruido: 0.2, trafico: 0.15, servicios: 0.15, entorno: 0.1, dinamica: 0.1 };
 
@@ -58,8 +58,13 @@ export async function resolver(request, { datos = cargar(), env = process.env, f
       throw new ErrorApi(400, "lat y lon deben ser números (grados WGS84).");
     }
   } else if (direccion) {
-    const [c] = await geocodificar(direccion, { max: 1, fetchFn });
-    if (!c) throw new ErrorApi(404, "No encuentro esa dirección en Barcelona ni en Sabadell.");
+    const ciudad = q.get("ciudad");
+    const [c] = await buscarDireccion(direccion, {
+      ciudad, max: 1, fetchFn, ciudadEn: (la, lo) => zonaEn(datos, la, lo, { anillos: 0 })?.ciudad,
+    });
+    if (!c) {
+      throw new ErrorApi(404, `No encuentro esa dirección en ${ciudad === "lim" ? "Lima" : "Barcelona ni en Sabadell"}.`);
+    }
     ({ lat, lon } = c);
     direccion = c.etiqueta;
   } else {
@@ -67,12 +72,13 @@ export async function resolver(request, { datos = cargar(), env = process.env, f
   }
 
   const zona = zonaEn(datos, lat, lon);
-  if (!zona) throw new ErrorApi(404, "Ese punto está fuera de la zona cubierta (Barcelona y Sabadell).");
+  if (!zona) throw new ErrorApi(404, "Ese punto está fuera de la zona cubierta (Barcelona, Sabadell y Lima).");
 
   // Pesos propios de la agencia, si los tiene; si no, la nota de T8 tal cual.
   const nota = marca.pesos ? totalConPesos(zona.notas, marca.pesos) : zona.notas.total ?? null;
   const pesos = marca.pesos ?? PESOS_BASE;
-  return { agencia, marca, punto: { lat, lon }, direccion, zona, nota, pesos, meta: datos.meta, periodo: datos.periodo };
+  const { meta, periodo } = datos.otras?.[zona.ciudad] ?? datos; // Lima tiene su propio mes y sus fuentes
+  return { agencia, marca, punto: { lat, lon }, direccion, zona, nota, pesos, meta, periodo };
 }
 
 /** Cuerpo JSON de /api/score. */
@@ -89,6 +95,7 @@ export function cuerpoScore(r) {
   }
   const avisos = [];
   if (r.zona.ciudad === "sbd") avisos.push("En Sabadell solo hay datos de servicios: la nota es provisional.");
+  if (r.zona.ciudad === "lim") avisos.push("En Lima solo hay datos de servicios (OpenStreetMap): la nota es provisional.");
   if (r.nota?.[1] === "baja") avisos.push("Confianza baja: hay pocos datos para esta zona; la nota es orientativa.");
   return {
     periodo: r.periodo,
@@ -108,7 +115,7 @@ export function cuerpoScore(r) {
           confianza: r.zona.barrio.notas.total?.[1] ?? null }
       : null,
     contexto_municipal: r.meta.contexto_municipal?.[r.zona.ciudad] ?? null,
-    escala: "De 0 a 100 dentro de la ciudad (más alto = mejor). Es una media, no un percentil: un 70 no equivale a superar al 70 % de las zonas. No compara Barcelona con Sabadell.",
+    escala: "De 0 a 100 dentro de la ciudad (más alto = mejor). Es una media, no un percentil: un 70 no equivale a superar al 70 % de las zonas. No sirve para comparar ciudades.",
     avisos,
     atribuciones: r.meta.atribuciones,
   };

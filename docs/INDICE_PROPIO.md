@@ -57,9 +57,12 @@ solo, de precio caro, y no muestra la proyección en euros. Ejemplo: Sabadell, 1
 - **Ajustes:** cada efecto de la tesis se mide frente a la mezcla de pisos de su muestra
   de 2001. Ejemplo: con ascensor, +3 %; sin ascensor, −4 %. "No lo sé" no ajusta. La mezcla
   real de cada barrio hoy puede ser distinta.
-- **Rango del 80 %:** ±1,2816 × 0,136 en logaritmo (de −16 % a +19 %). 0,136 es lo que
-  la tesis no explica. **No se ha comprobado con ventas actuales**, y combinarlo con la
-  media del barrio es una aproximación nuestra: el error real puede ser mayor.
+- **Rango (cambiado el 2026-11-30 por decisión del usuario):** de −22 % a +29 % (−0,2426 y
+  +0,2531 en logaritmo). Son los percentiles 10 y 90 de los errores de la fórmula D de T17.
+  Con la fórmula del comparador y los precios de los Registradores de 2018, incluyó el
+  **75,5 %** de los precios pedidos. **No decir «del 80 %».** No se ha comprobado con ventas ni
+  con precios de hoy. El anterior, de la tesis (de −16 % a +19 %), incluyó el 59,4 %.
+  Contiene información de idealista18 (ODbL), citada en la web. Ver `RESULTADOS_PISO.md`.
 
 ## 3. Evolución pasada (no es una predicción)
 

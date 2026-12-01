@@ -638,3 +638,25 @@ python scripts/t15_prueba_v2.py    # sin abrir la reserva; guarda docs/resultado
 - **No repitas T14 sin motivo:** si una fuente revisa sus datos, cambia el panel (su
   SHA-256 está en `docs/resultados_v2.json`).
 - Tests: `tests/test_t14_datos_v2.py` y `tests/test_t15_prueba_v2.py`.
+
+## T17 · Prueba con pisos concretos y evolución
+
+```bash
+python scripts/t17_prueba_piso.py   # necesita data/raw/idealista18/Barcelona_Sale.rda; no usa la BD
+node scripts/t17_informe.mjs        # crea data/interim/comparativa.html; imprimir a PDF con Chrome
+```
+
+- Reglas: `docs/PROTOCOLO_PISO.md`. Resultados: `docs/RESULTADOS_PISO.md`. PDF interno:
+  `docs/COMPARATIVA_MODELOS.pdf`.
+- **Ninguna fórmula nueva se da por buena.** El comparador solo usa el rango de T17 (`RANGO`),
+  por decisión del usuario, y la web cita idealista18. No decir «del 80 %»: con los precios de
+  los Registradores de 2018 incluyó el 75,5 %. Son precios pedidos en 2018, no ventas. Los datos de prueba ya se han visto: no ajustar la fórmula con ellos y
+  decir después que está validada.
+- idealista18 (ODbL): revisar la licencia antes de un uso comercial o público. Los pisos no se
+  suben a git ni entran en el producto.
+
+### Tres viviendas tipo con un precio inicial similar
+
+`node scripts/evolucion_viviendas.mjs` crea `data/interim/evolucion_viviendas.html` (imprimir a
+PDF con Chrome: `docs/EVOLUCION_3_VIVIENDAS.pdf`). Usa medias de barrio, **no reventas de un
+mismo piso**. La regla para elegir los barrios está en el script: no cambiarlos según el resultado.

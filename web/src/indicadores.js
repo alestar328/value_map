@@ -3,6 +3,8 @@
 // (scripts/t8_indice.py) y config/pesos_v1.json. Los años salen de meta.ventanas
 // (los escribe t9_exportar.py cada mes), así no se quedan viejos.
 
+import { CIUDADES } from "./ciudades.js";
+
 const FUENTES = {
   gub: "Guardia Urbana, incidentes gestionados (Open Data BCN)",
   padro: "Padrón municipal de habitantes (Open Data BCN)",
@@ -24,7 +26,8 @@ export function describirBloque(bloque, ciudad, meta) {
   const din = v.dinamica;
   const años = (x) => x ?? "—";
   const sbd = ciudad === "sbd";
-  const nombreCiudad = sbd ? "Sabadell" : "Barcelona";
+  const lima = ciudad === "lim";
+  const { nombre: nombreCiudad, unidad } = CIUDADES[ciudad];
 
   const d = {
     total: {
@@ -41,13 +44,16 @@ export function describirBloque(bloque, ciudad, meta) {
       calculo: [
         "Cada bloque va de 0 a 100: cuanto más alta es la nota, mejor está la zona frente al resto de la ciudad.",
         "La nota total es una media de los bloques: un 70 no quiere decir que la zona supere al 70 % de la ciudad.",
-        "La nota de un barrio es la media de las zonas que lo forman, según la superficie de cada una.",
+        `La nota de un ${unidad} es la media de las zonas que lo forman, según la superficie de cada una.`,
         "Si en una zona falta un bloque, su peso se reparte entre los demás y baja la confianza.",
         "Confianza alta si hay datos de al menos el 75 % del peso; media, del 40 %; si no, baja.",
       ],
       limites: [
-        "Barcelona y Sabadell no se comparan entre sí: cada una tiene su escala.",
+        "Las notas de ciudades distintas no se comparan entre sí: cada una tiene su escala.",
         "No usa renta, nacionalidad ni origen de los vecinos.",
+        ...(lima ? ["En Lima hoy solo hay datos de servicios: la nota total es la de servicios.",
+          "Solo se puntúan zonas con calles residenciales; el contorno muestra todo el distrito, también cerros y desierto.",
+          "El Callao es otra provincia y no está en el mapa."] : []),
         ...(sbd ? ["En Sabadell hoy solo hay datos de servicios: la nota total es la de servicios."] : []),
       ],
     },
@@ -105,7 +111,7 @@ export function describirBloque(bloque, ciudad, meta) {
     servicios: {
       resumen: "Acceso a la vida diaria a pie.",
       indicadores: [
-        { nombre: "Metro, tren o Rodalies", detalle: "Distancia a pie a la estación más cercana." },
+        { nombre: lima ? "Metro o tren" : "Metro, tren o Rodalies", detalle: "Distancia a pie a la estación más cercana." },
         { nombre: "Bus", detalle: "Distancia a pie a la parada más cercana." },
         { nombre: "Colegio", detalle: "Distancia a pie al más cercano." },
         { nombre: "Centro de salud", detalle: "Distancia a pie al más cercano." },
@@ -113,7 +119,9 @@ export function describirBloque(bloque, ciudad, meta) {
       ].map((x) => ({ ...x, fuente: FUENTES.osm, nivel: NIVEL.hex, años: `Datos de ${años(v.servicios)}` })),
       calculo: ["Media de los percentiles de las 5 distancias. Más cerca = nota más alta.",
         "Confianza alta si están las 5; media si falta alguna."],
-      limites: ["Mide la distancia, no la calidad del servicio ni la frecuencia del transporte."],
+      limites: ["Mide la distancia, no la calidad del servicio ni la frecuencia del transporte.",
+        ...(lima ? ["Depende de lo que esté registrado en OpenStreetMap: pueden faltar paraderos, colegios o tiendas, " +
+          "y una nota baja puede deberse a eso.", "El Metropolitano cuenta como bus, si sus estaciones constan así."] : [])],
     },
     entorno: {
       resumen: "Problemas de convivencia y civismo en el barrio, en proporción a sus habitantes.",
@@ -164,6 +172,12 @@ export function describirBloque(bloque, ciudad, meta) {
       limites: ["Solo por barrio y nunca por edificio, para no señalar fincas concretas."],
     },
   }[bloque];
+
+  // Los demás bloques describen fuentes de Barcelona: en Lima solo se dice que faltan.
+  if (lima && bloque !== "total" && bloque !== "servicios") {
+    return { resumen: "Este bloque todavía no está disponible en Lima.", indicadores: [], calculo: [], limites: [],
+      sinDatos: "no hemos incorporado una fuente con detalle por zona y condiciones de uso claras." };
+  }
 
   // Qué falta en Sabadell (hoy solo hay servicios).
   const faltaSbd = {

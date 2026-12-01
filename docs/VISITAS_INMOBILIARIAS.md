@@ -72,7 +72,8 @@ que la agencia no quiera enseñarla. Hay que preguntarlo, no darlo por hecho.
 3. **Web publicada** en una dirección propia, con método, privacidad, contacto y revisión
    legal. Antes, decidir el acceso a la API y cómo evitar abusos.
 4. **Precios actualizados solos** (T12 y T16 en el job mensual) y con la fecha visible.
-5. **Derechos de la tesis:** aclararlos, o quitar los ajustes y el rango del comparador.
+5. **Derechos:** aclarar los de la tesis (o quitar los ajustes del comparador) y revisar la
+   licencia ODbL de idealista18, de donde sale el rango.
 6. **Después de las visitas, si lo piden:** widget para su web, historial de informes,
    conexión con su programa de gestión o ventas propias de la agencia (con acuerdo).
 

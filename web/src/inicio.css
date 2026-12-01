@@ -69,6 +69,7 @@
 }
 .ini-tarjeta h3 { font-size: 20px; }
 .ini-tarjeta small { padding: 2px 8px; font-size: 12px; border-radius: 99px; background: var(--aviso-borde); vertical-align: 2px; }
+.ini-tarjeta small.neutro { background: #e8f1fc; }
 .ini-tarjeta p { flex: 1; font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
 .ini-tarjeta span { font-weight: 600; color: var(--acento); }
 .ini-tarjeta span i { font-style: normal; }

@@ -87,9 +87,9 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def to_m(g):
-    """WGS84 → metros (EPSG:25831), para medir superficies."""
-    return shapely.transform(g, lambda c: np.column_stack(_TO_M.transform(c[:, 0], c[:, 1])))
+def to_m(g, proj: Transformer = _TO_M):
+    """WGS84 → metros (por defecto EPSG:25831), para medir superficies."""
+    return shapely.transform(g, lambda c: np.column_stack(proj.transform(c[:, 0], c[:, 1])))
 
 
 def sha256(path: Path) -> str:
@@ -133,19 +133,19 @@ def cell_polygon(cell: str) -> Polygon:
     return Polygon([(lng, lat) for lat, lng in h3.cell_to_boundary(cell)])
 
 
-def cover(barrios: list[Barrio], res: int = RES) -> list[Celda]:
+def cover(barrios: list[Barrio], res: int = RES, proj: Transformer = _TO_M) -> list[Celda]:
     """Hexágonos que tocan algún barrio, asignados al de mayor intersección."""
     cells = set()
     for b in barrios:
         shp = h3.geo_to_h3shape(b.geom.__geo_interface__)
         cells |= set(h3.h3shape_to_cells_experimental(shp, res, contain="overlap"))
 
-    metric = [to_m(b.geom) for b in barrios]
+    metric = [to_m(b.geom, proj) for b in barrios]
     tree = shapely.STRtree(metric)
     out = []
     for c in sorted(cells):
         poly = cell_polygon(c)
-        pm = to_m(poly)
+        pm = to_m(poly, proj)
         best, best_area = None, 0.0
         for i in tree.query(pm, predicate="intersects"):
             a = pm.intersection(metric[i]).area

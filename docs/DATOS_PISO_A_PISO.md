@@ -210,3 +210,9 @@ conseguirlos.** Idealista da precios de **oferta**, no de venta: no sustituye a 
 >
 > [Nombre y apellidos]
 > [Contacto]
+
+## Datos piso a piso de precios PEDIDOS (2026-11-30)
+
+Se ha encontrado [idealista18](https://github.com/paezha/idealista18) (ODbL): 61.486 registros de
+anuncios de Barcelona en 2018. **No son ventas**, así que siguen haciendo falta los datos de la
+ATC. Prueba y condiciones: `RESULTADOS_PISO.md`.

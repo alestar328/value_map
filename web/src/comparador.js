@@ -8,7 +8,13 @@ export const PLAZOS = [1, 3, 5];
 export const CIUDADES = { bcn: "Barcelona", sbd: "Sabadell" };
 export const LIMITES = { precio: [20000, 5000000], m2: [15, 500] };
 export const MIN_PERIODOS = 5;
-const Z80 = 1.2816; // rango central del 80 %
+/**
+ * Rango de la estimación, en logaritmo: de −22 % a +29 %. Sale de los errores de la fórmula D
+ * de T17 con anuncios de idealista18 (ODbL; Barcelona, 2018). Con la fórmula del comparador y
+ * los precios de los Registradores de 2018, incluyó el 75,5 % de 15.973 precios pedidos. No se
+ * ha comprobado con ventas ni con precios de hoy. Ver docs/RESULTADOS_PISO.md.
+ */
+export const RANGO = { bajo: -0.2426, alto: 0.2531, anuncios: 15973, acierto: 75 };
 /** Si un precio es más de 1,5 veces el otro, no se comparan. Es un criterio nuestro, no estadístico. */
 export const DIFERENCIA_MAXIMA = 1.5;
 
@@ -18,7 +24,6 @@ export const DIFERENCIA_MAXIMA = 1.5;
 // incluye pisos con y sin ascensor, etc.: cada ajuste se mide frente a esa mezcla.
 export const TESIS = {
   superficie: -5.024, // ec. I.17 (θ = 1): log(precio/m²) = … − 5,024 · ln(S / (1 + S)): los pequeños son más caros por m²
-  sigma: 0.136, // variación entre pisos que el modelo no explica
   aticoConAscensor: 0.032,
 };
 export const OPCIONES = {
@@ -113,7 +118,7 @@ export function preciosDe(piso, precios) {
 
 /**
  * Valor orientativo de hoy, o null si el barrio no tiene ventas suficientes.
- * Sin rango en Sabadell: solo hay una media de la ciudad, y la tesis mide la variación
+ * Sin rango en Sabadell: solo hay una media de la ciudad, y el rango mide la variación
  * entre pisos de una misma zona de Barcelona.
  */
 export function valorHoy(piso, precios) {
@@ -122,12 +127,11 @@ export function valorHoy(piso, precios) {
   const base = Number(piso.m2) * hoy.eur_m2;
   const lista = ajustes(piso, hoy.m2);
   const central = base * Math.exp(lista.reduce((s, a) => s + a.log, 0));
-  const d = Z80 * TESIS.sigma;
   const precio = Number(piso.precio);
   return {
     nivel, hoy, base, central, precio,
     ajustes: lista.map((a) => ({ ...a, pct: (Math.exp(a.log) - 1) * 100 })),
-    rango: nivel === "barrio" ? [central * Math.exp(-d), central * Math.exp(d)] : null,
+    rango: nivel === "barrio" ? [central * Math.exp(RANGO.bajo), central * Math.exp(RANGO.alto)] : null,
     precioVsCentral: (precio / central - 1) * 100,
     muyDistinto: Math.max(precio / central, central / precio) > DIFERENCIA_MAXIMA,
   };

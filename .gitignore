@@ -19,3 +19,6 @@ test.txt
 web/node_modules/
 web/dist/
 web/.env.local
+
+# Ningún PDF se sube
+*.pdf

@@ -5,17 +5,13 @@ import { latLngToCell } from "h3-js";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { BLOQUES, CONFIANZA, PESOS_V1, QUE_MIDE, TRAMOS, colorDe, expresionColor, frasesContexto } from "./escala.js";
 import { Buscador, DescargaFicha } from "./Buscador.jsx";
+import { cargarMapa } from "./cargar.js";
+import { CIUDADES, PAISES, SOLO_SERVICIOS, enlacesCatastroLima } from "./ciudades.js";
 import { describirBloque } from "./indicadores.js";
 
 setWorkerUrl(new URL(workerUrl, document.baseURI).href);
 
-const DATA = "data";
 const ZOOM_HEX = 13.5; // por debajo, barrios; por encima, hexágonos
-const ICGC = "https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic-gris/MON3857NW/{z}/{x}/{y}.png";
-const CIUDADES = {
-  bcn: { nombre: "Barcelona", centro: [2.165, 41.395], zoom: 11.6 },
-  sbd: { nombre: "Sabadell", centro: [2.107, 41.549], zoom: 12.4 },
-};
 const MOVIL = "(max-width: 800px)"; // mismo corte que en styles.css
 const CAPAS_RELLENO = ["barrios-relleno", "hex-relleno"];
 
@@ -29,32 +25,38 @@ function filtroBaja(bloque) {
   return ["==", ["get", `c_${bloque}`], "baja"];
 }
 
-export default function App({ destino = null, onDestino }) {
-  const [meta, setMeta] = useState(null);
+/** Mapa de un país. Raiz lo vuelve a montar al cambiar de país (key). */
+export default function App({ pais = "es", destino = null, onDestino }) {
+  const { ciudades } = PAISES[pais];
+  const inicial = ciudades.includes(destino?.ciudad) ? destino.ciudad : ciudades[0];
+  const [mapa, setMapa] = useState(null); // { carpeta, meta, estilo }
   const [error, setError] = useState(null);
-  const [ciudad, setCiudad] = useState("bcn");
+  const [ciudad, setCiudad] = useState(inicial);
   const [bloque, setBloque] = useState("total");
   const [seleccion, setSeleccion] = useState(null);
   const [consulta, setConsulta] = useState("total"); // bloque cuya leyenda "¿Qué mide?" se ve
   const [leyendaAbierta, setLeyendaAbierta] = useState(true);
-  const [vista, setVista] = useState({ centro: CIUDADES.bcn.centro, zoom: CIUDADES.bcn.zoom });
+  const [vista, setVista] = useState({ centro: CIUDADES[inicial].centro, zoom: CIUDADES[inicial].zoom });
   const [intento, setIntento] = useState(0); // reintentos de la carga inicial
   const [reinicio, setReinicio] = useState(0); // al cambiar de ciudad, el buscador se vacía
-  const indiceHex = useRef(null);
+  const indicesHex = useRef({}); // carpeta → promesa del índice
   const turno = useRef(0); // descarta una búsqueda si mientras tanto se elige otra cosa
   const lateral = useRef(null);
 
+  const { carpeta } = CIUDADES[ciudad];
+  // Al cambiar de país, los datos anteriores no valen mientras se cargan los nuevos.
+  const meta = mapa?.carpeta === carpeta ? mapa.meta : null;
+
   useEffect(() => {
     let vigente = true;
-    leerJSON(`${DATA}/periodos.json`)
-      .then((ps) => leerJSON(`${DATA}/${ps[0]}/meta.json`))
-      .then((m) => { if (vigente) setMeta(m); })
+    cargarMapa(carpeta)
+      .then((m) => { if (vigente) setMapa(m); })
       .catch((e) => {
         console.error(e);
         if (vigente) setError(true);
       });
     return () => { vigente = false; };
-  }, [intento]);
+  }, [carpeta, intento]);
 
   // Al elegir una zona, su ficha queda a la vista. En el móvil va debajo del mapa.
   useEffect(() => {
@@ -68,7 +70,9 @@ export default function App({ destino = null, onDestino }) {
 
   const cambiarCiudad = (c) => {
     setCiudad(c);
-    if (!(meta.bloques[c] ?? []).includes(bloque)) {
+    setError(null);
+    const hay = SOLO_SERVICIOS.has(c) ? ["total", "servicios"] : Object.keys(BLOQUES);
+    if (!hay.includes(bloque)) {
       setBloque("total");
       setConsulta("total");
     }
@@ -84,19 +88,20 @@ export default function App({ destino = null, onDestino }) {
   // Dirección del buscador: va a su hexágono y abre su ficha.
   const irADireccion = async (d) => {
     const mio = ++turno.current;
+    const suya = CIUDADES[d.ciudad].carpeta;
     cambiarCiudad(d.ciudad);
     setVista({ centro: [d.lon, d.lat], zoom: 15, marcador: true });
     setLeyendaAbierta(false); // abierta, tapaba la ficha
     setSeleccion({ tipo: "cargando", direccion: d.etiqueta });
     let indice;
     try {
-      indiceHex.current ??= leerJSON(`${DATA}/${meta.periodo}/hexagonos.geojson`).then(
-        (fc) => new Map(fc.features.map((f) => [f.properties.id, f.properties])),
-      );
-      indice = await indiceHex.current;
+      indicesHex.current[suya] ??= cargarMapa(suya)
+        .then((m) => leerJSON(`${suya}/${m.meta.periodo}/hexagonos.geojson`))
+        .then((fc) => new Map(fc.features.map((f) => [f.properties.id, f.properties])));
+      indice = await indicesHex.current[suya];
     } catch (e) {
       console.error(e);
-      indiceHex.current = null; // si no, los reintentos repetirían el mismo fallo
+      delete indicesHex.current[suya]; // si no, los reintentos repetirían el mismo fallo
       if (mio === turno.current) setSeleccion({ tipo: "error", direccion: d.etiqueta, destino: d });
       return;
     }
@@ -118,7 +123,11 @@ export default function App({ destino = null, onDestino }) {
   if (error) {
     return (
       <div className="error" role="alert">
-        <p>No hemos podido cargar el mapa. Comprueba tu conexión e inténtalo de nuevo.</p>
+        <p>
+          {pais === "pe"
+            ? "El mapa de Lima no está disponible en este momento. Inténtalo más tarde o elige España arriba."
+            : "No hemos podido cargar el mapa. Comprueba tu conexión e inténtalo de nuevo."}
+        </p>
         <button className="activo" onClick={() => { setError(null); setIntento((n) => n + 1); }}>Reintentar</button>
       </div>
     );
@@ -131,16 +140,19 @@ export default function App({ destino = null, onDestino }) {
     <div className="app">
       <header className="cabecera">
         <div className="titulo">
-          <h1>Mapa de zonas</h1>
+          <h1>{ciudades.length > 1 ? "Mapa de zonas" : `Mapa de ${CIUDADES[ciudad].nombre}`}</h1>
           <span className="periodo">Calidad urbana · {formatoMes(meta.periodo)}</span>
         </div>
-        <Buscador key={reinicio} onElegir={irADireccion} />
-        <div className="ciudades" role="tablist" aria-label="Ciudad">
-          {Object.entries(CIUDADES).map(([c, v]) => (
-            <button key={c} role="tab" aria-selected={c === ciudad} className={c === ciudad ? "activo" : ""}
-              onClick={() => elegirCiudad(c)}>{v.nombre}</button>
-          ))}
-        </div>
+        <Buscador key={reinicio} onElegir={irADireccion} ciudad={ciudad}
+          {...(ciudad === "lim" && { ejemplo: "Busca en Lima (calle, número y distrito)" })} />
+        {ciudades.length > 1 && (
+          <div className="ciudades" role="group" aria-label="Ciudad">
+            {ciudades.map((c) => (
+              <button key={c} aria-pressed={c === ciudad} className={c === ciudad ? "activo" : ""}
+                onClick={() => elegirCiudad(c)}>{CIUDADES[c].nombre}</button>
+            ))}
+          </div>
+        )}
       </header>
 
       <nav className="bloques" aria-label="Bloque del índice">
@@ -169,6 +181,12 @@ export default function App({ destino = null, onDestino }) {
           seguridad por zona. Toda la ciudad tiene confianza baja.
         </div>
       )}
+      {ciudad === "lim" && (
+        <div className="aviso" role="note">
+          <strong>Nota provisional.</strong> En Lima solo hay datos de servicios (OpenStreetMap), de confianza baja
+          para la nota total. Solo se puntúan zonas urbanizadas; el Callao no está incluido.
+        </div>
+      )}
       {BLOQUES[bloque].experimental && (
         <div className="aviso" role="note">
           <strong>Capa experimental.</strong> Ocupaciones ilícitas atendidas por la Guardia Urbana, por
@@ -177,7 +195,7 @@ export default function App({ destino = null, onDestino }) {
       )}
 
       <div className="cuerpo">
-        <Mapa meta={meta} vista={vista} bloque={bloque} seleccion={seleccion}
+        <Mapa key={carpeta} carpeta={carpeta} estilo={mapa.estilo} meta={meta} vista={vista} bloque={bloque} seleccion={seleccion}
           onSeleccion={(sel) => { turno.current += 1; setSeleccion(sel); if (sel) setLeyendaAbierta(false); }} />
         <aside className="lateral" ref={lateral}>
           <Leyenda />
@@ -215,7 +233,7 @@ export default function App({ destino = null, onDestino }) {
   );
 }
 
-function Mapa({ meta, vista, bloque, seleccion, onSeleccion }) {
+function Mapa({ carpeta, estilo, meta, vista, bloque, seleccion, onSeleccion }) {
   const contenedor = useRef(null);
   const mapa = useRef(null);
   const marcador = useRef(null);
@@ -225,13 +243,9 @@ function Mapa({ meta, vista, bloque, seleccion, onSeleccion }) {
   useEffect(() => {
     const map = new MapLibreMap({
       container: contenedor.current,
-      style: {
-        version: 8,
-        sources: { icgc: { type: "raster", tiles: [ICGC], tileSize: 256, maxzoom: 18 } },
-        layers: [{ id: "base", type: "raster", source: "icgc" }],
-      },
-      center: CIUDADES.bcn.centro,
-      zoom: CIUDADES.bcn.zoom,
+      style: estilo,
+      center: vista.centro,
+      zoom: vista.zoom,
       attributionControl: false,
     });
     mapa.current = map;
@@ -241,7 +255,7 @@ function Mapa({ meta, vista, bloque, seleccion, onSeleccion }) {
     map.on("load", () => {
       // La lista de fuentes es larga: empieza plegada (botón ⓘ).
       contenedor.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
-      const p = `${DATA}/${meta.periodo}`;
+      const p = `${carpeta}/${meta.periodo}`;
       map.addSource("barrios", { type: "geojson", data: `${p}/barrios.geojson` });
       map.addSource("hexagonos", { type: "geojson", data: `${p}/hexagonos.geojson` });
       const b = bloqueRef.current;
@@ -337,7 +351,7 @@ function QueMide({ bloque, ciudad, meta, abierta, onToggle }) {
       <p className="resumen">{d.resumen}</p>
       {d.sinDatos && <p className="sin-datos-aviso" role="note">⚠ Sin datos en {CIUDADES[ciudad].nombre}: {d.sinDatos}</p>}
       {d.cobertura && <p className="cobertura">{d.cobertura}</p>}
-      <h4>{bloque === "total" ? "Bloques y pesos" : "Indicadores"}</h4>
+      {d.indicadores.length > 0 && <h4>{bloque === "total" ? "Bloques y pesos" : "Indicadores"}</h4>}
       <ul className={bloque === "total" ? "indicadores compacto" : "indicadores"}>
         {d.indicadores.map((i) => (
           <li key={i.nombre}>
@@ -352,7 +366,7 @@ function QueMide({ bloque, ciudad, meta, abierta, onToggle }) {
           </li>
         ))}
       </ul>
-      <h4>Cómo se calcula</h4>
+      {d.calculo.length > 0 && <h4>Cómo se calcula</h4>}
       <ul className="lista">{d.calculo.map((c) => <li key={c}>{c}</li>)}</ul>
       {d.limites.length > 0 && (
         <>
@@ -389,9 +403,9 @@ function Ayuda({ ciudad }) {
       <p>
         La nota va de 0 a 100: <strong>cuanto más alta, mejor</strong>. Compara la zona con el resto
         de {CIUDADES[ciudad].nombre}, pero un 70 no quiere decir que supere al 70 % de las zonas. No sirve
-        para comparar Barcelona con Sabadell.
+        para comparar ciudades.
       </p>
-      <p>De lejos se ven los barrios; acércate para ver los hexágonos (unos 350 m de ancho).</p>
+      <p>De lejos se ven los {CIUDADES[ciudad].unidad}s; acércate para ver los hexágonos (unos 350 m de ancho).</p>
       <p>Pulsa una zona para ver su ficha.</p>
     </section>
   );
@@ -407,7 +421,7 @@ function Ficha({ sel, meta, onCerrar }) {
     <section className="ficha" aria-label="Ficha de la zona">
       <button className="cerrar" onClick={onCerrar} aria-label="Cerrar ficha">×</button>
       <h2>{sel.direccion ?? (sel.tipo === "hex" ? (pr.barrio ?? "Hexágono") : pr.barrio)}</h2>
-      <p className="sub">{sel.tipo === "hex" ? `Hexágono ${pr.id} · ` : "Barrio · "}{nombreCiudad}</p>
+      <p className="sub">{sel.tipo === "hex" ? `Hexágono ${pr.id} · ` : pr.ciudad === "lim" ? "Distrito · " : "Barrio · "}{nombreCiudad}</p>
 
       <div className="nota-total">
         <span className="chip" style={{ background: colorDe(total) ?? "transparent" }} />
@@ -443,7 +457,9 @@ function Ficha({ sel, meta, onCerrar }) {
                 </td>
                 <td>{v == null ? "" : <Confianza c={pr[`c_${b}`]} corta />}</td>
               </tr>
-              {detalle === b && <tr className="detalle-bloque"><td colSpan={4}>{QUE_MIDE[b]}</td></tr>}
+              {detalle === b && <tr className="detalle-bloque"><td colSpan={4}>
+                {pr.ciudad === "lim" && v == null ? "Todavía no hay datos de este bloque en Lima." : QUE_MIDE[b]}
+              </td></tr>}
               </Fragment>
             );
           })}
@@ -459,7 +475,27 @@ function Ficha({ sel, meta, onCerrar }) {
           {frasesContexto(ctx, nombreCiudad).map((f) => <p key={f}>{f}</p>)}
         </div>
       )}
+
+      {pr.ciudad === "lim" && <CatastroLima distrito={pr.barrio} ubigeo={sel.tipo === "barrio" ? pr.id : pr.ubigeo} />}
     </section>
+  );
+}
+
+function CatastroLima({ distrito, ubigeo }) {
+  return (
+    <div className="contexto">
+      <strong>Catastro{distrito ? ` · ${distrito}` : ""}</strong>
+      <p>
+        No hemos encontrado en Lima un servicio público como el Catastro español, que permita rellenar los m², la planta
+        y el año de una vivienda. Puedes consultar estas páginas oficiales:
+      </p>
+      <ul className="lista">
+        {enlacesCatastroLima(ubigeo).map((e) => (
+          <li key={e.url}><a href={e.url} target="_blank" rel="noreferrer">{e.texto}</a></li>
+        ))}
+      </ul>
+      <p>El comparador y el informe de precios todavía no incluyen Lima.</p>
+    </div>
   );
 }
 

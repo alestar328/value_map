@@ -14,7 +14,7 @@ const TINTA = rgb(0.098, 0.098, 0.098);
 const GRIS = rgb(0.4, 0.4, 0.4);
 const LINEA = rgb(0.905, 0.905, 0.905);
 const PISTA = rgb(0.94, 0.94, 0.94);
-const CIUDADES = { bcn: "Barcelona", sbd: "Sabadell" };
+const CIUDADES = { bcn: "Barcelona", sbd: "Sabadell", lim: "Lima" };
 const CONF = { alta: "Alta", media: "Media", baja: "Baja" };
 const ORDEN = ["seguridad", "ruido", "trafico", "servicios", "entorno", "dinamica", "ocupaciones"];
 
@@ -81,6 +81,7 @@ export async function fichaPdf(r, { base = null, ahora = new Date() } = {}) {
 
   // Título: dirección consultada y zona.
   const ciudad = CIUDADES[r.zona.ciudad] ?? r.zona.ciudad;
+  const lima = r.zona.ciudad === "lim";
   let y = 98;
   const titulo = r.direccion ?? `Punto ${r.punto.lat.toFixed(5)}, ${r.punto.lon.toFixed(5)}`;
   y = parrafo(titulo, M, y, W - 2 * M, { f: neg, tam: 18, interlinea: 1.2 });
@@ -107,17 +108,17 @@ export async function fichaPdf(r, { base = null, ahora = new Date() } = {}) {
   const tb = r.zona.barrio?.notas?.total;
   if (tb) {
     yIzq = parrafo(
-      `Nota media del barrio (${r.zona.barrio.nombre}): ${Math.round(tb[0])} / 100.`,
+      `Nota media del ${lima ? "distrito" : "barrio"} (${r.zona.barrio.nombre}): ${Math.round(tb[0])} / 100.`,
       M, yIzq + 8, 290, { tam: 9 },
     );
   }
   yIzq = parrafo(
     `La nota compara la zona con el resto de ${ciudad}: más alta es mejor, pero un 70 no quiere decir que supere al 70 % de las zonas. ` +
-      "Barcelona y Sabadell no se comparan entre sí.",
+      "No sirve para comparar ciudades.",
     M, yIzq + 8, 290, { tam: 9, color: GRIS },
   );
-  if (r.zona.ciudad === "sbd") {
-    yIzq = parrafo("Nota provisional: en Sabadell solo hay datos de servicios.", M, yIzq + 6, 290,
+  if (r.zona.ciudad === "sbd" || lima) {
+    yIzq = parrafo(`Nota provisional: en ${ciudad} solo hay datos de servicios.`, M, yIzq + 6, 290,
       { f: neg, tam: 9 });
   }
   const yMapaFin = minimapa(page, r.zona, { x: 360, yTop: yBloque - 4, ancho: W - M - 360, alto: 150, H, reg });
@@ -136,7 +137,8 @@ export async function fichaPdf(r, { base = null, ahora = new Date() } = {}) {
   for (const b of ORDEN) {
     const n = r.zona.notas[b];
     const peso = b === "ocupaciones" ? 0 : r.pesos[b] ?? 0;
-    const lineasQue = partir(QUE_MIDE[b], reg, 7.5, anchoQue);
+    // Las descripciones citan fuentes de Barcelona: en Lima solo valen para lo que tiene dato.
+    const lineasQue = partir(lima && !n ? "Todavía no hay datos de este bloque en Lima." : QUE_MIDE[b], reg, 7.5, anchoQue);
     const alto = Math.max(26, lineasQue.length * 10 + 10);
     const yc = y + 8;
     texto(BLOQUES[b].corto + (BLOQUES[b].experimental ? " (exp.)" : ""), col.bloque, yc, { tam: 9.5 });
@@ -173,10 +175,11 @@ export async function fichaPdf(r, { base = null, ahora = new Date() } = {}) {
   const aviso =
     "Esta ficha describe la zona (unos 175 m alrededor de la dirección), no la vivienda. Es orientativa: " +
     "no es una tasación, un informe pericial ni una garantía. Se calcula con datos públicos agregados " +
-    "(nunca por portal) y puede contener errores. Seguridad y entorno llegan por barrio, no por calle.";
+    "(nunca por portal) y puede contener errores." +
+    (lima ? " Los servicios dependen de lo que esté registrado en OpenStreetMap." : " Seguridad y entorno llegan por barrio, no por calle.");
   // El PDF no lleva mapa base: el ICGC no se cita aquí (sí el geocodificador si se usó).
   const atrib = (r.meta.atribuciones ?? []).filter((a) => !a.startsWith("Mapa base"));
-  if (r.direccion) atrib.push("Geocodificación: ICGC, CC BY 4.0");
+  if (r.direccion) atrib.push(lima ? "Geocodificación: Photon (komoot), datos © OpenStreetMap" : "Geocodificación: ICGC, CC BY 4.0");
   const fuentes = `Fuentes: ${atrib.join("; ")}.`;
   const lAviso = partir(aviso, reg, 7, W - 2 * M);
   const lFuentes = partir(fuentes, reg, 6.5, W - 2 * M);

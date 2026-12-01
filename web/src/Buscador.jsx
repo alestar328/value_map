@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { pedir } from "./cargar.js";
 
-/** Buscador de direcciones (Barcelona y Sabadell) con el geocodificador del ICGC vía /api/buscar. */
+/** Buscador de direcciones vía /api/buscar: ICGC (Barcelona y Sabadell) o, con ciudad="lim", Photon (Lima). */
 export function Buscador({
-  onElegir, etiqueta = "Buscar dirección", ejemplo = "Busca una dirección (calle, número y ciudad)",
+  onElegir, etiqueta = "Buscar dirección", ejemplo = "Busca una dirección (calle, número y ciudad)", ciudad,
 }) {
   const idLista = useId();
   const [texto, setTexto] = useState("");
@@ -25,7 +25,7 @@ export function Buscador({
     const t = setTimeout(async () => {
       setEstado("buscando");
       try {
-        const r = await pedir("buscar", { q });
+        const r = await pedir("buscar", ciudad ? { q, ciudad } : { q });
         const d = await r.json();
         if (id !== peticion.current) return;
         if (!r.ok) throw new Error(d.error);
@@ -35,9 +35,9 @@ export function Buscador({
       } catch {
         if (id === peticion.current) setEstado("error");
       }
-    }, 350);
+    }, ciudad === "lim" ? 700 : 350); // Photon pide un uso moderado
     return () => clearTimeout(t);
-  }, [texto]);
+  }, [texto, ciudad]);
 
   const elegir = (d) => {
     setTexto(d.etiqueta);
@@ -77,7 +77,7 @@ export function Buscador({
             </li>
           ))}
           {estado === "buscando" && !resultados.length && <li className="estado">Buscando…</li>}
-          {estado === "nada" && <li className="estado">No encuentro esa dirección en Barcelona ni en Sabadell.</li>}
+          {estado === "nada" && <li className="estado">No encuentro esa dirección en {ciudad === "lim" ? "Lima" : "Barcelona ni en Sabadell"}.</li>}
           {estado === "error" && <li className="estado">El buscador no responde; prueba en unos minutos.</li>}
         </ul>
       )}

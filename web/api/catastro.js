@@ -19,7 +19,11 @@ export async function POST(request) {
     }
     const [lat, lon] = [q.get("lat"), q.get("lon")].map((v) => (v ? Number(v) : NaN));
     if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new ErrorApi(400, "Indica lat y lon, finca o inmueble.");
-    if (!zonaEn(cargar(), lat, lon, { anillos: 0 })) {
+    const zona = zonaEn(cargar(), lat, lon, { anillos: 0 });
+    if (zona?.ciudad === "lim") {
+      throw new ErrorApi(404, "El Catastro español no cubre Lima, y no hemos encontrado un servicio equivalente allí.");
+    }
+    if (!zona) {
       throw new ErrorApi(404, "Ese punto está fuera de la zona cubierta (Barcelona y Sabadell).");
     }
     return json({ edificios: await edificiosCerca(lat, lon) });
