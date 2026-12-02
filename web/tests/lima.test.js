@@ -11,7 +11,11 @@ import { buscarDireccion, geocodificarLima } from "../api/_lib/geocodificar.js";
 import { cuerpoScore, resolver } from "../api/_lib/respuesta.js";
 import * as apiCatastro from "../api/catastro.js";
 import { BLOQUES } from "../src/escala.js";
+import { enEspañol } from "../src/cargar.js";
 import { CIUDADES, PAISES, enlacesCatastroLima, guardarPais, paisGuardado } from "../src/ciudades.js";
+import {
+  MONEDAS, SERVICIOS, compararPrecio, compararServicios, dinero, metros, validar,
+} from "../src/comparadorLima.js";
 import { describirBloque } from "../src/indicadores.js";
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "datos");
@@ -122,4 +126,61 @@ test("Lima: el mapa y la API tienen las mismas zonas", { skip: !hayDatos && "sin
   assert.equal(leer(`${periodo}/barrios.geojson`).features.length, 43);
   const larco = geo.features.find((x) => x.properties.id === latLngToCell(LARCO.lat, LARCO.lon, 9));
   assert.equal(larco.properties.ubigeo, 150122);
+});
+
+test("mapa base de Lima: rótulos en español, sin tocar los números de carretera", () => {
+  const ref = { id: "ref", layout: { "text-field": ["to-string", ["get", "ref"]] } };
+  const calle = { id: "calle", layout: { "text-size": 12, "text-field": ["coalesce", ["get", "name_en"], ["get", "name"]] } };
+  const { layers } = enEspañol({ version: 8, layers: [{ id: "fondo" }, ref, calle] });
+  assert.deepEqual(layers[2].layout, { "text-size": 12, "text-field": ["coalesce", ["get", "name:es"], ["get", "name"]] });
+  assert.deepEqual(layers.slice(0, 2), [{ id: "fondo" }, ref]);
+});
+
+test("comparador de Lima: precio por m², con los límites de cada moneda", () => {
+  const r = compararPrecio({ precio: "200000", m2: "100" }, { precio: "180000", m2: "60" });
+  assert.deepEqual([r.A.m2, r.B.m2, r.masBarato], [2000, 3000, { total: "B", m2: "A" }]);
+  assert.equal(Math.round(r.pctM2), 50);
+  const igual = compararPrecio({ precio: "100000", m2: "50" }, { precio: "100000", m2: "50" });
+  assert.deepEqual([igual.masBarato, igual.pctM2], [{ total: null, m2: null }, 0]);
+
+  for (const precio of ["", " ", "abc", "-5", "0"]) assert.ok(validar({ precio, m2: "60" }, "USD").precio, precio);
+  for (const m2 of ["", "0", "5000"]) assert.ok(validar({ precio: "100000", m2 }, "USD").m2, m2);
+  assert.deepEqual(validar({ precio: "100000", m2: "60" }, "USD"), {});
+  assert.ok(validar({ precio: "20000", m2: "60" }, "PEN").precio); // vale en dólares, no en soles
+  for (const m of Object.keys(MONEDAS)) assert.ok(dinero(1234, m).startsWith(MONEDAS[m].simbolo));
+  assert.deepEqual([metros(640), metros(1500)].map((x) => x.replace(",", ".")), ["640 m", "1.5 km"]);
+});
+
+test("comparador de Lima: sin las dos direcciones usa distritos y no inventa distancias", () => {
+  const zona = (id, s, d) => ({ id, s_servicios: s, d_bus: d, d_salud: 500 });
+  const a = { zona: zona("x", 80, 100), distrito: { id: 1, s_servicios: 50 } };
+  const b = { zona: zona("y", 60, 450), distrito: { id: 2, s_servicios: 53 } };
+  const r = compararServicios(a, b);
+  assert.deepEqual([r.nivel, r.mejor], ["zona", "A"]);
+  const fila = (k) => r.filas.find((f) => f.clave === k);
+  assert.equal(fila("d_bus").cerca, "A"); // justo 350 m
+  assert.equal(fila("d_salud").cerca, null); // misma distancia
+  assert.deepEqual([fila("d_colegio").A, fila("d_colegio").cerca], [null, null]); // sin datos
+  assert.equal(compararServicios(a, { ...b, zona: zona("y", 60, 449) }).filas.find((f) => f.clave === "d_bus").cerca, null);
+
+  const d = compararServicios(a, { ...b, zona: null });
+  assert.deepEqual([d.nivel, d.notas, d.mejor, d.filas], ["distrito", { A: 50, B: 53 }, null, []]);
+  assert.equal(compararServicios(a, a).misma, true);
+});
+
+test("comparador de Lima: no usa datos ni cálculos de España", () => {
+  for (const f of ["comparadorLima.js", "ComparadorLima.jsx"]) {
+    const codigo = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(codigo, /from "\.\/(comparador|catastro|DireccionPiso)(\.jsx?)?"|cargarPrecios|€/, f);
+  }
+});
+
+test("Lima: los hexágonos reales traen distancias para el comparador", { skip: !hayDatos && "sin exportar" }, () => {
+  const leer = (f) => JSON.parse(readFileSync(new URL(`../public/data/lima/${f}`, import.meta.url)));
+  const { features } = leer(`${leer("periodos.json")[0]}/hexagonos.geojson`);
+  for (const k of Object.keys(SERVICIOS)) {
+    const con = features.filter((x) => x.properties[k] != null);
+    assert.ok(con.length > features.length * 0.9, `${k}: ${con.length} de ${features.length}`);
+    assert.ok(con.every((x) => x.properties[k] >= 0));
+  }
 });

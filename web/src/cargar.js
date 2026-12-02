@@ -21,13 +21,23 @@ const ESTILO_ICGC = {
 // Sin mapa base, las zonas y las notas se siguen viendo.
 const ESTILO_VACIO = { version: 8, sources: {}, layers: [{ id: "base", type: "background", paint: { "background-color": "#f4f4f2" } }] };
 
+/** OpenFreeMap da prioridad al nombre en inglés («July Boulevard»): usa el español o el local. */
+export function enEspañol(estilo) {
+  const texto = ["coalesce", ["get", "name:es"], ["get", "name"]];
+  return {
+    ...estilo,
+    layers: estilo.layers.map((c) => (JSON.stringify(c.layout?.["text-field"] ?? "").includes("name_en")
+      ? { ...c, layout: { ...c.layout, "text-field": texto } } : c)),
+  };
+}
+
 /** El ICGC solo cubre Cataluña: en Lima se usa OpenFreeMap (gratuito y sin clave). */
 async function estiloDe(carpeta) {
   if (carpeta === "data") return ESTILO_ICGC;
   try {
     const r = await fetch(OPENFREEMAP, { signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw new Error(`OpenFreeMap: ${r.status}`);
-    return await r.json();
+    return enEspañol(await r.json());
   } catch (e) {
     console.error(e);
     return ESTILO_VACIO;
@@ -71,18 +81,20 @@ export async function cargarPrecios() {
   return { barrios, precios, periodo: periodos[0], contornos: geo.features };
 }
 
-let hexagonos = null;
-/** Notas por hexágono (Map id → notas). Se descargan una vez; si fallan, se reintenta la próxima. */
-export function cargarHexagonos(periodo) {
-  hexagonos ??= fetch(`data/${periodo}/hexagonos.geojson`)
-    .then((r) => {
-      if (!r.ok) throw new Error(`hexagonos.geojson: ${r.status}`);
-      return r.json();
-    })
-    .then((g) => new Map(g.features.map((f) => [f.properties.id, f.properties])))
-    .catch((e) => {
-      hexagonos = null;
-      throw e;
-    });
-  return hexagonos;
+const hexagonos = new Map();
+/**
+ * Notas por hexágono (Map id → notas). Se descargan una vez; si fallan, se reintenta la próxima.
+ * `carpeta`: "lima", o nada para Barcelona y Sabadell.
+ */
+export function cargarHexagonos(periodo, carpeta = "") {
+  const ruta = `${carpeta ? `${carpeta}/` : ""}${periodo}/hexagonos.geojson`;
+  if (!hexagonos.has(ruta)) {
+    hexagonos.set(ruta, leer(ruta)
+      .then((g) => new Map(g.features.map((f) => [f.properties.id, f.properties])))
+      .catch((e) => {
+        hexagonos.delete(ruta);
+        throw e;
+      }));
+  }
+  return hexagonos.get(ruta);
 }

@@ -87,6 +87,9 @@ def test_calculo_y_exportacion(tmp_path):
     assert meta["bloques"] == {"lim": ["total", "servicios"]}
     geo = json.loads((out / "2026-12" / "hexagonos.geojson").read_text(encoding="utf-8"))
     assert {f["properties"]["ubigeo"] for f in geo["features"]} == {150122, 150130}
+    claves = {f"d_{c}" for c in ("metro_tren", "bus", "colegio", "salud", "supermercado")}
+    assert all(claves <= set(f["properties"]) for f in geo["features"])
+    assert all(f["properties"]["d_bus"] % 10 == 0 for f in geo["features"])
     zonas = json.loads((priv / "2026-12" / "zonas.json").read_text(encoding="utf-8"))
     assert set(zonas["barrios"]) == {"150122", "150130"} and len(zonas["hex"]) == r["hexagonos"]
     assert json.loads((priv / "actual.json").read_text()) == {"periodo": "2026-12"}

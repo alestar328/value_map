@@ -460,7 +460,8 @@ npm run build                                      # web/dist: carpeta estática
   de meses. La BD sigue cerrada y no hay claves en el navegador. El job mensual
   (`t8_mensual.sh`) exporta después de calcular. Para publicar el mes nuevo hay
   que volver a hacer `npm run build` y subir `web/dist`.
-- **App:** React + MapLibre (Vite) en `web/`. Mapa base gris del ICGC.
+- **App:** React + MapLibre (Vite) en `web/`. Mapa base gris del ICGC; en Lima, OpenFreeMap.
+  Arriba se elige España (Barcelona y Sabadell) o Perú (Lima, ver T18).
   - De lejos, barrios; desde zoom 13,5, hexágonos con el contorno del barrio
     encima.
   - Selector de ciudad y de bloque. Los bloques sin datos en esa ciudad salen
@@ -660,3 +661,13 @@ node scripts/t17_informe.mjs        # crea data/interim/comparativa.html; imprim
 `node scripts/evolucion_viviendas.mjs` crea `data/interim/evolucion_viviendas.html` (imprimir a
 PDF con Chrome: `docs/EVOLUCION_3_VIVIENDAS.pdf`). Usa medias de barrio, **no reventas de un
 mismo piso**. La regla para elegir los barrios está en el script: no cambiarlos según el resultado.
+
+## T18 · Lima
+
+```bash
+~/.venvs/value_map/bin/python scripts/t18_lima.py   # en WSL; --refresh vuelve a descargar; no usa la BD
+```
+
+Mapa, ficha, PDF y comparador de Lima (43 distritos), solo con servicios de OpenStreetMap. Sin
+precios de venta. No entra en el job mensual. Las direcciones se buscan con Photon (komoot).
+Datos, límites y catastro: `docs/LIMA.md`.

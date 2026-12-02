@@ -64,6 +64,15 @@ autor del commit tiene que ser el dueño de la cuenta de Vercel.
       llamadas que hace la API al ICGC y al Catastro:** esas sí las llevan en la URL.
 - [ ] Un móvil real.
 
+### Lima (Perú)
+- [ ] Elegir Perú arriba: la portada muestra el minimapa y el mapa abre Lima, con rótulos en español.
+- [ ] Buscar «Avenida Larco 345, Miraflores»: sale la ficha y se descarga el PDF.
+- [ ] Comparar dos departamentos con dirección: salen el precio por m² y las distancias.
+- [ ] Abrir los enlaces del catastro (no se han comprobado).
+- [ ] Volver a España: Barcelona y Sabadell siguen igual.
+
+Las direcciones de Lima se envían a Photon (komoot), y el mapa base viene de OpenFreeMap.
+
 ## Diseño
 
 - Portada nueva (`Inicio.jsx`, `inicio.css`) con un mapa SVG de notas reales (`siluetas.js`).

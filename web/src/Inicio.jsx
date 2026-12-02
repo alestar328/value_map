@@ -18,8 +18,11 @@ const HERRAMIENTAS = [
     icono: <path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13m6-10.5v13" />,
   },
   {
-    href: "#comparar", titulo: "Comparar dos pisos", demo: true, soloEspaña: true, accion: "Comparar pisos",
-    texto: "Pon dos pisos lado a lado: lo que piden, una estimación orientativa, la evolución de la zona y lo que más te importa.",
+    href: "#comparar", titulo: { es: "Comparar dos pisos", pe: "Comparar dos departamentos" }, demo: true, accion: "Comparar",
+    texto: {
+      es: "Pon dos pisos lado a lado: lo que piden, una estimación orientativa, la evolución de la zona y lo que más te importa.",
+      pe: "Compara el precio por m² que piden, en soles o dólares, y la distancia a pie a los servicios de cada zona.",
+    },
     icono: <path d="M4 20V9l4-3 4 3v11m0 0V5l4-3 4 3v15M3 20h18M8 12v1m0 3v1m8-9v1m0 3v1m0 3v1" />,
   },
   {
@@ -44,7 +47,7 @@ const TEXTOS = {
   },
   pe: {
     titulo: "Conoce la zona antes de comprar tu departamento",
-    entrada: "Explora los 43 distritos de la provincia de Lima y mira qué servicios hay cerca. De momento, sin precios ni datos de seguridad.",
+    entrada: "Explora los 43 distritos de la provincia de Lima y compara dos departamentos por precio por m² y servicios cercanos. De momento, sin precios de venta ni datos de seguridad.",
     buscar: "Buscar la dirección de un departamento", ejemplo: "Calle, número y distrito", servicio: "a Photon (komoot)",
     pasos: [
       ["Busca una dirección", "Escribe la calle, el número y el distrito. Si no encontramos el número, te avisamos."],
@@ -63,6 +66,7 @@ const SI = {
   pe: [
     "Calcula la distancia a pie al transporte, los colegios, la salud y los supermercados.",
     "Muestra las fuentes y avisa cuando hay pocos datos.",
+    "Compara el precio por m² que piden por dos departamentos.",
     "Enlaza páginas oficiales para consultar el catastro a mano.",
   ],
 };
@@ -73,7 +77,7 @@ const NO = {
     "En Sabadell, las notas solo incluyen servicios y el precio es una media de toda la ciudad.",
   ],
   pe: [
-    "No tiene precios de Lima ni estima el valor de un departamento.",
+    "No tiene precios de venta de Lima ni estima el valor de un departamento.",
     "No incluye seguridad, ruido ni tráfico, y no rellena los datos del catastro.",
     "Depende de OpenStreetMap: pueden faltar paraderos o tiendas. El Callao no está incluido.",
   ],
@@ -120,7 +124,7 @@ export default function Inicio({ pais, onPais, onDireccion }) {
             </p>
             <p className="ini-enlaces">
               <a href="#mapa">Explorar el mapa</a>
-              {!peru && <a href="#comparar">Comparar dos pisos</a>}
+              <a href="#comparar">{peru ? "Comparar dos departamentos" : "Comparar dos pisos"}</a>
             </p>
           </div>
           {contornos && <MiniMapa key={pais} contornos={contornos} peru={peru} />}
@@ -130,12 +134,12 @@ export default function Inicio({ pais, onPais, onDireccion }) {
       {datos && !peru && <Cifras datos={datos} />}
 
       <section className="ini-ancho ini-bloque">
-        <h2>{peru ? "Empieza por el mapa de Lima" : "Tres formas de decidir con más información"}</h2>
+        <h2>{peru ? "Explora y compara en Lima" : "Tres formas de decidir con más información"}</h2>
         <div className="ini-tarjetas">
           {HERRAMIENTAS.map((h) => (
             <a className="ini-tarjeta" href={h.href} key={h.href}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{h.icono}</svg>
-              <h3>{h.titulo} {h.demo && <small>Demo</small>} {peru && h.soloEspaña && <small className="neutro">Solo España</small>}</h3>
+              <h3>{h.titulo[pais] ?? h.titulo} {h.demo && <small>Demo</small>} {peru && h.soloEspaña && <small className="neutro">Solo España</small>}</h3>
               <p>{h.texto[pais] ?? h.texto}</p>
               <span>{h.accion} <i aria-hidden="true">→</i></span>
             </a>

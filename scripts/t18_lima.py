@@ -183,12 +183,19 @@ def redondear(geom) -> dict:
     return mapping(shapely.set_precision(geom, 10 ** -t9.DECIMALES))
 
 
+def distancias_de(h: str, servicios: dict[str, dict[str, float]]) -> dict[str, int]:
+    """{'dist_bus_m': {h: 234.6}} → {'d_bus': 230}: metros a pie, redondeados a 10 (comparador)."""
+    return {f"d_{m.removeprefix('dist_').removesuffix('_m')}": int(round(v[h], -1))
+            for m, v in servicios.items() if h in v}
+
+
 def exportar(d: dict, notas: dict, por_distrito: dict, periodo: str, version: str,
              out: Path = OUT, privado: Path = PRIVADO) -> dict:
     nombres = {b.code: b.name for b in d["distritos"]}
     celdas = [c for c in d["celdas"] if "total" in notas.get(c.h3, {})]
     hexes = [t9.feature(redondear(c.geom), {"id": c.h3, "ciudad": CIUDAD, "barrio": nombres[c.barrio],
-                                            "ubigeo": int(c.barrio), **t9.aplanar(notas[c.h3])}) for c in celdas]
+                                            "ubigeo": int(c.barrio), **t9.aplanar(notas[c.h3]),
+                                            **distancias_de(c.h3, d["servicios"])}) for c in celdas]
     # El contorno es el del distrito entero, pero la nota solo cuenta su parte urbanizada.
     barrios = [t9.feature(redondear(b.geom.simplify(t9.SIMPLIFICAR)),
                           {"id": int(b.code), "ciudad": CIUDAD, "barrio": b.name,

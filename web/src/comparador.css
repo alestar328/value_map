@@ -177,6 +177,7 @@
 .comp-deslizadores input { grid-column: 1 / -1; width: 100%; min-height: 32px; margin: 0; accent-color: var(--acento); }
 .comp-resultado > h2 { font-size: 24px; margin: 0; }
 .comp-resumen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.comp-resumen.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .comp-resumen article { padding: 16px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; }
 .comp-resumen h3 { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin: 0 0 8px; }
 .comp-resumen p { font-size: 14px; line-height: 1.45; margin: 0 0 8px; }
@@ -196,6 +197,9 @@
 .comp-tabla tbody th { font-weight: 400; }
 .comp-tabla td { font-variant-numeric: tabular-nums; font-weight: 600; }
 .comp-tabla small, .comp-detalle dt small { font-size: 12px; font-weight: 400; color: var(--tinta-2); }
+.comp-tabla .comp-gana { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; color: var(--tinta); background: #e8f1fc; }
+.comp-tarjeta > ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.comp-metodo summary { min-height: 32px; font-size: 17px; font-weight: 600; cursor: pointer; }
 .comp-metodo ul { margin: 0 0 12px; padding-left: 18px; }
 .comp-metodo li { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
 
@@ -244,7 +248,7 @@
   .comp-fila .comp-eje-barra { grid-column: 1 / -1; grid-row: 2; margin: 0 18px; }
   .comp-fila-valor { text-align: right; }
   .comp-eje > span { display: none; }
-  .comp-resumen, .comp-deslizadores { grid-template-columns: minmax(0, 1fr); }
+  .comp-resumen, .comp-resumen.dos, .comp-deslizadores { grid-template-columns: minmax(0, 1fr); }
   .comp-deslizadores input { min-height: 44px; }
   .raiz-nav { flex-direction: column; align-items: stretch; gap: 0; padding: 4px 12px 6px; }
   .raiz-enlaces a { flex: 1; justify-content: center; padding: 0 6px; font-size: 14px; }

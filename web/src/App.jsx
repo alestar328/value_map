@@ -494,7 +494,7 @@ function CatastroLima({ distrito, ubigeo }) {
           <li key={e.url}><a href={e.url} target="_blank" rel="noreferrer">{e.texto}</a></li>
         ))}
       </ul>
-      <p>El comparador y el informe de precios todavía no incluyen Lima.</p>
+      <p>El informe de precios todavía no incluye Lima.</p>
     </div>
   );
 }
